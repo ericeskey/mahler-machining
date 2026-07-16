@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>The Decision Brief · Dark Horse Works</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#F2F0EB;color:#0A0A0A;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  *,*::before,*::after{box-sizing:border-box;}
+  button{font-family:inherit;cursor:pointer;}
+  a{color:#0A0A0A;}
+  a:hover{color:#0A0A0A;}
+  ::selection{background:#0A0A0A;color:#F2F0EB;}
+  .ey{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;}
+  .eyr{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;}
+  .bp{font-size:16.5px;line-height:1.62;color:#0A0A0A;margin:0;}
+  .mp{font-size:17px;line-height:1.66;color:#0A0A0A;margin:0 0 18px;max-width:66ch;}
+  .mh2{font-size:22px;font-weight:700;letter-spacing:-0.015em;line-height:1.25;margin:40px 0 16px;max-width:60ch;}
+  .cell{border-top:1px solid #C8C4BB;padding:12px 14px 12px 0;font-size:14px;line-height:1.5;color:#0A0A0A;}
+  .foot{margin-top:48px;border-top:1px solid #C8C4BB;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:72ch;}
+  .fprev{background:none;border:1px solid #0A0A0A;color:#0A0A0A;padding:11px 22px;font-size:14px;}
+  .fnext{background:#0A0A0A;border:none;color:#F2F0EB;padding:12px 24px;font-size:14px;font-weight:500;}
+  .toc{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.02em;color:#0A0A0A;text-decoration:underline;text-underline-offset:4px;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  @media print{[data-print="hide"]{display:none !important;}html,body{background:#fff !important;}}
+</style>
+</helmet>
+
+<div data-screen-label="The Decision Brief" style="min-height:100vh;background:#F2F0EB;">
+  <div data-print="hide" style="height:3px;background:#0A0A0A;width:100%;"></div>
+
+  <header data-print="hide" style="position:sticky;top:0;z-index:50;background:#F2F0EB;border-bottom:1px solid #C8C4BB;">
+    <div style="max-width:1080px;margin:0 auto;padding:14px clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <button onClick="{{ goOver }}" style="background:none;border:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px;">
+        <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.14em;color:#0A0A0A;">DARK HORSE WORKS</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;">The decision brief</span>
+      </button>
+      <nav style="display:flex;align-items:stretch;gap:2px;flex-wrap:wrap;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+          <button onClick="{{ n.onClick }}" style="{{ n.style }}" style-hover="{{ n.hoverStyle }}">
+            <span style="{{ n.numStyle }}">{{ n.num }}</span>
+            <span style="font-size:14px;font-weight:500;">{{ n.label }}</span>
+          </button>
+        </sc-for>
+      </nav>
+    </div>
+    <div style="height:2px;background:#E6E3DC;width:100%;">
+      <div style="height:2px;background:#D64A1F;width:{{ progressPct }};transition:width 300ms cubic-bezier(0.2,0.8,0.2,1);"></div>
+    </div>
+  </header>
+
+  <main style="max-width:1080px;margin:0 auto;padding:clamp(36px,6vh,64px) clamp(20px,5vw,72px) 96px;">
+
+    <sc-if value="{{ flags.over }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Overview">
+    <!-- header -->
+    <div style="max-width:66ch;">
+      <span class="eyr">Dark Horse Works · private working paper</span>
+      <h1 style="font-size:clamp(38px,5.5vw,58px);font-weight:900;line-height:1.0;letter-spacing:-0.035em;margin:20px 0 0;">The decision brief.</h1>
+      <p style="font-size:18px;line-height:1.55;color:#4A4A4A;margin:24px 0 0;">This is the strategy memo, cut to what it decides, in plain words. It matters because the decisions land soon and the memo is long. Five short screens; the source memo is the last of them. Figures appear as ranges only.</p>
+    </div>
+    <div style="margin-top:24px;border:1px solid #0A0A0A;background:#E6E3DC;padding:14px 18px;max-width:66ch;">
+      <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;line-height:1.6;color:#0A0A0A;margin:0;">Private. For Adam, Trudy, and their lawyer. Not for the tenant, and not for forwarding. The site built for you carries none of these numbers.</p>
+    </div>
+
+    <!-- 1 · the crux -->
+    <section style="margin-top:56px;max-width:70ch;">
+      <span class="eyr">The crux</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">The whole answer at a glance. It matters because every other screen only defends it.</p>
+      <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(24px,3.2vw,32px);line-height:1.3;color:#0A0A0A;margin:16px 0 0;">Keep the lease in force. Offer three off-ramps only:</p>
+      <div style="margin:14px 0 0;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D64A1F;flex-shrink:0;">1</span><p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.3;color:#0A0A0A;margin:0;">a lease transfer you approve</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D64A1F;flex-shrink:0;">2</span><p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.3;color:#0A0A0A;margin:0;">a sublease you approve</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D64A1F;flex-shrink:0;">3</span><p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.3;color:#0A0A0A;margin:0;">a paid buyout that leaves you whole</p></div>
+      </div>
+      <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(24px,3.2vw,32px);line-height:1.3;color:#0A0A0A;margin:18px 0 0;">Market the building for sale both ways at once: with the tenant in place, to an investor; and empty, to a buyer who would move their own business in. Replace before release.</p>
+    </section>
+
+    <!-- 2 · why it matters -->
+    <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+      <span class="ey">Why it matters</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">Three facts to hold onto. Every move on the later screens traces back to one of them.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+        <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">01</span><p class="bp">The building is the retirement. What is at risk is not market value but the income the walls pay you, and the four remaining contract years are the asset.</p></div>
+        <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">02</span><p class="bp">The rent sits above the market. That premium is leverage while you hold, and it raises the true price of any early exit. It is not a burden to be traded away.</p></div>
+        <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">03</span><p class="bp">Tenants think in exit fees. Your real exposure runs several times a typical fee. Naming your number before they name theirs is most of the negotiation.</p></div>
+      </div>
+    </section>
+
+        <div class="foot">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;color:#6B6862;">Keys 1–5 jump between screens.</span>
+          <button onClick="{{ goMarket }}" class="fnext">Start · the market</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 3 · market in one look -->
+    <sc-if value="{{ flags.market }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Market">
+    <section style="margin-top:8px;">
+      <span class="ey">The market, in one look</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">What buildings like yours rent and sell for right now. It matters because every number you hear next, from the tenant or a broker, gets tested against this backdrop.</p>
+      <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#C8C4BB;border:1px solid #C8C4BB;max-width:920px;">
+        <div style="background:#F2F0EB;padding:16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#0A0A0A;">3–5%</div><div class="ey" style="margin-top:6px;">industrial vacancy, Q1–Q2 2026</div></div>
+        <div style="background:#F2F0EB;padding:16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#0A0A0A;">~350 days</div><div class="ey" style="margin-top:6px;">average time on market</div></div>
+        <div style="background:#F2F0EB;padding:16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#0A0A0A;">4.50–5.25%</div><div class="ey" style="margin-top:6px;">what buyers earn on leased buildings (cap rates)</div></div>
+        <div style="background:#F2F0EB;padding:16px;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#0A0A0A;">~C$480/SF</div><div class="ey" style="margin-top:6px;">average asking sale price, Vancouver</div></div>
+      </div>
+      <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:14px 0 0;max-width:66ch;">Rents are off their 2023 peak and marketing takes patience, but usable industrial blocks stay scarce. Landlord-favourable, no longer frantic. Passive listing is what fails in this market.</p>
+    </section>
+
+    <!-- 4 · options -->
+    <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;">
+      <span class="ey">The options</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">The eight ways this can go, one line each. It matters because the tenant will arrive presenting one of them as the only way.</p>
+      <div style="margin-top:16px;overflow-x:auto;">
+        <div style="min-width:760px;display:grid;grid-template-columns:1.1fr 1.6fr 1.3fr 1.4fr;column-gap:14px;">
+          <div class="ey" style="padding:0 14px 10px 0;">Path</div><div class="ey" style="padding:0 14px 10px 0;">Economics</div><div class="ey" style="padding:0 14px 10px 0;">Risk</div><div class="ey" style="padding:0 14px 10px 0;">Usually best when</div>
+          <div class="cell" style="font-weight:700;">Hold them to the lease</div><div class="cell">Full leverage kept; your right to collect the rent stays intact while the lease stands</div><div class="cell">A careless letter can give up rights; the tenant must stay able to pay</div><div class="cell">The default until something better is signed</div>
+          <div class="cell" style="font-weight:700;">Transfer the lease</div><div class="cell">The space stays filled; your current tenant can stay on the hook unless you release them for a price</div><div class="cell">Fights over approval; a weaker replacement</div><div class="cell">Tenant delivers a credible replacement</div>
+          <div class="cell" style="font-weight:700;">Sublease</div><div class="cell">Tenant stays fully on the hook; bridges to the lease’s end</div><div class="cell">Slower; fewer takers</div><div class="cell">Someone wants the space short-term and your tenant stays solvent</div>
+          <div class="cell" style="font-weight:700;">Buyout (surrender)</div><div class="cell">Can fully protect you if priced by formula, never by sympathy</div><div class="cell">Easiest place to donate value</div><div class="cell">Tied to a same-day sale, a signed lease, or a large payment</div>
+          <div class="cell" style="font-weight:700;">Sell with the tenant in place</div><div class="cell">Clean exit if a buyer reads the lease as reliable income</div><div class="cell">Buyers see a tenant heading for the door and pay less</div><div class="cell">The buyer trusts the tenant and enough years remain</div>
+          <div class="cell" style="font-weight:700;">Sell it empty</div><div class="cell">Often the highest price for a building like this</div><div class="cell">You must know exactly when it empties</div><div class="cell">Move-in buyers prove real; the buyout closes into the sale</div>
+          <div class="cell" style="font-weight:700;">Take it back, re-rent it</div><div class="cell">You get the space back and keep the upside</div><div class="cell">Only if the lease gives you that right</div><div class="cell">The lease says so and you want the space back</div>
+          <div class="cell" style="font-weight:700;">Tenant pays the switch costs</div><div class="cell">Tenant covers the empty months, renovations, and broker fees while you re-rent or sell</div><div class="cell">Complex documents</div><div class="cell">Cooperation without absorbing their costs</div>
+        </div>
+      </div>
+    </section>
+
+        <div class="foot">
+          <button onClick="{{ goOver }}" class="fprev">Overview</button>
+          <button onClick="{{ goNumbers }}" class="fnext">Next · the two numbers</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 5 · the two numbers -->
+    <sc-if value="{{ flags.numbers }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="The numbers">
+    <section style="margin-top:8px;max-width:70ch;">
+      <span class="eyr">The two numbers</span>
+      <p class="bp" style="margin-top:16px;">What letting the tenant out early really costs, priced two ways. It matters because whoever names a defensible number first usually keeps it. Walk into any buyout talk holding both, computed in advance from the actual lease.</p>
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:820px;">
+        <div style="border:1px solid #0A0A0A;background:#fff;padding:24px;">
+          <span class="ey">The cooperative number</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#0A0A0A;margin-top:12px;">≈ C$0.9M–1.0M</div>
+          <p style="font-size:14px;line-height:1.55;color:#4A4A4A;margin:12px 0 0;">Assumes you re-rent after nine empty months and counts that in the tenant’s favour. Accept only if a replacement or a sale closes at the same table.</p>
+        </div>
+        <div style="border:1px solid #0A0A0A;background:#fff;padding:24px;">
+          <span class="eyr">The strict number</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#0A0A0A;margin-top:12px;">≈ C$1.8M–2.0M</div>
+          <p style="font-size:14px;line-height:1.55;color:#4A4A4A;margin:12px 0 0;">No credit for hopes. The full value of the remaining rent plus every cost, until a replacement is signed and the money is real.</p>
+        </div>
+      </div>
+      <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:16px 0 0;">Illustrative, at roughly 20,000 sq ft, about four years remaining, rent a little above market. Have the brokers and an appraiser replace these inputs before quoting anything.</p>
+      <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:18px;border-left:3px solid #0A0A0A;padding:4px 0 4px 20px;">
+          <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2.0;color:#0A0A0A;margin:0;">Surrender payment =<br>today’s value of the rent still owed<br>+ downtime and carry<br>+ renovations for the next tenant<br>+ broker fees<br>+ legal, marketing, restoration, demising<br>+ risk premium<br>− only replacement rent that is real, not hoped for</p>
+          <p style="font-size:14px;line-height:1.6;color:#6B6862;margin:14px 0 0;">Worked assumptions: 20,000 SF · 4 years remaining · 8% discount · 9 months downtime · 3 months free rent to a replacement · C$12/SF for renovations · 4.5% broker fee · ~C$40K legal and marketing · C$100–200K risk premium. The rent still owed is worth about C$1.3M today; a realistic re-renting closes roughly two-thirds of that gap; the costs open it again. The above-market premium pushes both numbers higher than the tenant expects, which is exactly why the tenant's mental model of a modest exit fee fails.</p>
+          <p style="font-size:14px;line-height:1.6;color:#0A0A0A;margin:14px 0 0;">Rule inside the rule: give no credit for a maybe unless the maybe closes at the same table.</p>
+        </div>
+      </sc-if>
+    </section>
+
+        <div class="foot">
+          <button onClick="{{ goMarket }}" class="fprev">The market</button>
+          <button onClick="{{ goPlan }}" class="fnext">Next · the plan</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 6 · the sequence -->
+    <sc-if value="{{ flags.plan }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="The plan">
+    <section style="margin-top:8px;max-width:70ch;">
+      <span class="ey">The sequence</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">Six steps, in order. It matters because in this situation the order is the strategy: each step protects the one after it.</p>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">01</span><p class="bp"><strong>Freeze the legal position.</strong> Your lawyer reads the lease before anyone answers the tenant: which transfers need your consent, which rights you hold, and what a casual email could give away.</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">02</span><p class="bp"><strong>Reset the brokerage.</strong> New brokers, hired exclusively for 120 to 180 days with check-ins at 30, 60, and 90, working the rent-it and sell-it tracks at once. First deliverable: what the building is worth three ways, with the tenant in place, empty, and split in two.</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">03</span><p class="bp"><strong>Put the burden back.</strong> In writing: bring a replacement tenant, bring a subtenant, or pay a buyout that leaves you whole. Approval prompt, not automatic.</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">04</span><p class="bp"><strong>Make the number real.</strong> Compute the two numbers above from the actual lease before any meeting.</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">05</span><p class="bp"><strong>Test the empty-building price first.</strong> If buyers who would move in outbid the investors, every buyout term gets negotiated backward from that sale, not forward from the tenant’s budget.</p></div>
+        <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">06</span><p class="bp"><strong>Price the split, do not build it.</strong> Get the what-would-splitting-cost study now, it strengthens your hand; spend nothing on walls until the market proves the value.</p></div>
+      </div>
+    </section>
+
+    <!-- 7 · give / never give -->
+    <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;">
+      <span class="ey">The concession line</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">What to give and what to refuse. It matters because generosity with the wrong item quietly moves the tenant’s costs onto you.</p>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:920px;">
+        <div style="border:1px solid #0A0A0A;background:#F2F0EB;padding:24px;">
+          <span class="ey">Give freely · costs you nothing</span>
+          <div style="margin:12px 0 0;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Quick answers on approvals</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">A written list of what approval requires</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Access for showings</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Quick paperwork when they need lease facts confirmed</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">A staged move-out while rent stays current</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Letting them market the lease, subject to your approval</p></div></div>
+        </div>
+        <div style="border:1px solid #0A0A0A;background:#E6E3DC;padding:24px;">
+          <span class="eyr">Never give</span>
+          <div style="margin:12px 0 0;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Lower rent before a replacement is locked in</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Paying for their move or their new space</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Letting them go before the money or a signed replacement is real</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Discounts for hoped-for re-renting</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">An informal key-back or “temporary vacancy”</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:15px;line-height:1.55;color:#0A0A0A;margin:0;">Taking over their search as your job</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · where the panel disagrees -->
+    <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+      <span class="ey">Where your panel will disagree</span>
+      <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">The arguments to expect between your four advisors. They matter because the disagreement is the product you are paying for.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+        <p class="bp">The lawyer will refuse to count re-renting until it is signed. The renting broker will want to count a strong market to get a deal done. Both are doing their jobs.</p>
+        <p class="bp">The selling broker may accept a smaller buyout if the empty building clearly sells for more. That is a pricing judgment, not a legal one.</p>
+        <p class="bp">The wealth advisor may prefer a smaller, cleaner outcome over a bigger, slower one, because after tax and reinvestment the boring cheque can win.</p>
+      </div>
+      <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:18px 0 0;">Staffing that argument is the <a href="The Panel Kit.dc.html" style="color:#D64A1F;text-decoration:underline;text-underline-offset:3px;">panel kit</a>.</p>
+    </section>
+
+        <div class="foot">
+          <button onClick="{{ goNumbers }}" class="fprev">The two numbers</button>
+          <button onClick="{{ goMemo }}" class="fnext">Next · the full memo</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 9 · full memo -->
+    <sc-if value="{{ flags.memo }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="The memo">
+    <section style="margin-top:8px;">
+      <span class="ey">Go deeper · the source document</span>
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.015em;margin:10px 0 0;">The full memo</h2>
+      <p style="font-size:15px;line-height:1.55;color:#6B6862;margin:12px 0 0;max-width:66ch;">This is the complete strategy memo, the source behind everything on the other four screens, in its original professional wording. It matters when you, or an advisor, want the full reasoning under the plain-language version. Edited only to fit this file: source markers removed, the worked example recomputed at roughly 20,000 sq ft, and rent stated as a relationship to market rather than a figure.</p>
+      <div style="margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:60ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862;">Contents</span>
+        <a href="#m1" data-target="m1" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Executive summary</a>
+        <a href="#m2" data-target="m2" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Market backdrop and value implications</a>
+        <a href="#m3" data-target="m3" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">BC legal frame and leverage</a>
+        <a href="#m4" data-target="m4" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">What each option really means</a>
+        <a href="#m5" data-target="m5" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">How to price a surrender properly</a>
+        <a href="#m6" data-target="m6" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Worked illustrative example</a>
+        <a href="#m7" data-target="m7" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Broker reset and disposition strategy</a>
+        <a href="#m8" data-target="m8" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Negotiation playbook</a>
+        <a href="#m9" data-target="m9" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Tax and retirement-income lens</a>
+        <a href="#m10" data-target="m10" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Recommended sequence</a>
+      </div>
+      <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:28px;max-width:72ch;">
+          <h2 class="mh2" style="margin-top:0;" id="m1">Executive summary</h2>
+          <p class="mp">The cleanest path is <strong>not</strong> to “just say no,” and it is also <strong>not</strong> to subsidize the tenant’s growth. The strongest strategy is to <strong>keep the lease fully in force, replace the current brokers immediately with a top-tier dual-track Metro Vancouver industrial team, and offer the tenant only three cooperative off-ramps: landlord-approved assignment, landlord-approved sublease, or a lease surrender priced on a strict make-whole basis</strong>. In parallel, market the property for sale under two stories at once: <strong>leased-fee to an investor</strong> and <strong>vacant-possession to an owner-occupier</strong>, because in Metro Vancouver industrial, owner-user pricing can materially outperform income-sale pricing unless the in-place lease is near-market and the tenant covenant is strong. Current market data show low vacancy but softer rents than the 2023 peak, with limited large-bay supply and still-tight industrial cap rates. BC law presently gives commercial landlords meaningful leverage if they <strong>affirm</strong> the lease rather than terminate it, though the national law on mitigation is under Supreme Court of Canada review and the exact lease wording still controls.</p>
+
+          <h2 class="mh2" id="m2">Market backdrop and value implications</h2>
+          <p class="mp">The market is still landlord-favourable by Canadian industrial standards, but it is no longer 2022. Colliers reported Greater Vancouver industrial <strong>vacancy at 3.1% and availability at 4.4% in Q2 2026</strong>, with average asking net rent at <strong>C$19.03/SF</strong> and average additional rent at <strong>C$6.10/SF</strong>; it also noted that larger industrial leasing drove recent activity, that large-bay vacant space fell, and that average days on market rose to <strong>350 days</strong>. CBRE’s Q1 2026 Metro Vancouver dataset reads somewhat softer on exact percentages—<strong>5.1% vacancy, 6.3% availability, and C$19.51/SF asking lease rate</strong>—which is a reminder that brokerage methodologies differ by geography and inventory coverage. The directional picture is consistent across both sources: rents have come off their peak, new supply is much lower than it was, and larger-format industrial space remains relatively constrained.</p>
+          <p class="mp">For valuation, the freshest accessible local cap-rate summary located was CBRE’s Q1 2026 Vancouver cap-rate report, which shows <strong>industrial cap rates of 4.50%–5.25% for Class A and 4.75%–5.25% for Class B</strong> in Vancouver. The freshest broad sale-price benchmark located was CBRE’s Q1 2026 national industrial figures, which put <strong>Vancouver average asking sale price at C$480.00/SF</strong>, the highest among the major Canadian industrial markets tracked in that table. At the transaction level, Q1–Q2 2026 Metro Vancouver/Fraser Valley industrial sales cited by CBRE, Altus, and Colliers range widely—from roughly <strong>C$284/SF</strong> at 1734 Broadway Street in Port Coquitlam, to about <strong>C$394/SF</strong> at 5400 Minoru in Richmond, to about <strong>C$422/SF</strong> at 44200 Progress Way in Chilliwack, and about <strong>C$502/SF</strong> at 5085 North Fraser Way in Burnaby. That spread tells you something important: <strong>value will hinge on submarket, physical specs, user utility, and the income story</strong>, not just on square footage.</p>
+          <p class="mp">For this asset, the value question is straightforward in principle. <strong>An investor buys the income stream; an owner-user buys utility and control.</strong> If the current tenant is actively trying to leave, and only about four years remain on the lease, many investors will not underwrite the income as premium “bond-like” cash flow. By contrast, a vacant roughly 20,000 SF industrial building in Metro Vancouver can be highly attractive to an owner-user precisely because supply remains tight in usable industrial blocks and large-format availabilities are limited. That means <strong>vacant-possession pricing is often the benchmark to beat</strong>, while the “sell with lease in place” option is only superior if the lease is clean, near-market or above-market, the covenant is credible, and the buyer believes rollover risk is low.</p>
+          <p class="mp">The two-parcel structure is a real source of optionality, but only if it is usable in practice and not just on title. <strong>Keeping the space combined</strong> preserves the strongest appeal to a single ~20,000 SF occupier or a single-tenant investor and avoids immediate demising cost, permit risk, and operational friction. <strong>Re-demising</strong> can broaden the buyer or tenant pool, create separate sale options, and potentially improve flexibility if one side leases or sells before the other; however, it can also create new costs around fire separation, egress, utilities, loading, parking, reciprocal access, and lender/title requirements. A roughly 15,000 SF piece is broadly marketable; a 5,000 SF piece may be very attractive <strong>or</strong> awkward, depending on loading, yard, power, office mix, and whether it functions as a true standalone industrial unit. The best advisor answer is therefore <strong>not</strong> “split it now,” but rather: <strong>commission a redemise feasibility and budget immediately, then market the property first with all three stories available—whole-building leased fee, whole-building vacant owner-user, and alternate two-parcel plan—without spending capital until the market proves the value of the split.</strong> <strong>BC lawyer, surveyor, code consultant, and contractor review are required before any redemise decision.</strong></p>
+
+          <h2 class="mh2" id="m3">BC legal frame and leverage</h2>
+          <p class="mp">In BC commercial leasing, the starting point is the lease itself. There is <strong>no residential-style tribunal regime</strong> for commercial tenancies; disputes are generally resolved in the courts or private arbitration if the lease requires it. The BC <strong>Commercial Tenancy Act</strong> still governs parts of the commercial landlord-tenant relationship, but many of the day-to-day rights that matter here—assignment consent, recapture, release of the original tenant, default remedies, acceleration language, restoration, use, and notice—are driven primarily by the lease wording and common law. <strong>A BC commercial real estate lawyer needs to review the actual lease before any step is taken.</strong></p>
+          <p class="mp">On the tenant’s early-exit question, the legal and commercial answer materially favour the landlords’ current stance. If the tenant wants out early for its own business reasons, <strong>the tenant normally bears the burden of proposing a legally and commercially acceptable path out</strong>—for example, a consent-worthy assignee, a subtenant, or a cash-funded surrender. A typical modern commercial lease requires the tenant to obtain prior written landlord consent to assign or sublet, often with wording that consent is “not to be unreasonably withheld”; many leases also treat a <strong>change of control</strong> as an assignment. Landlords are typically entitled to evaluate the proposed assignee’s financial strength, business reputation, use, and lease compliance, and courts expect the decision to be tied to legitimate commercial interests within the lease relationship rather than to a collateral attempt to extract unrelated concessions.</p>
+          <p class="mp">That means the landlords are on solid ground in saying, in substance: <strong>“If you want out, bring us a credible replacement or pay for an agreed surrender; we are not volunteering to insure your move.”</strong> But there is an important qualifier: if the lease says consent cannot be unreasonably withheld, the landlords must still respond in a commercially defensible way, and courts may treat delay, silence, or refusal for collateral reasons as unreasonable. McCarthy Tétrault’s 2026 leasing note, citing BC and other Canadian cases, emphasizes that landlords should assess matters like covenant strength, permitted use, conflicts with other users or covenants, and defaults under the lease, and should respond within a reasonable time with reasons.</p>
+          <p class="mp">On mitigation, current BC law still gives landlords a strong leverage position <strong>if they keep the lease alive</strong>. The current Supreme Court of Canada docket in <em>Aphria</em> expressly frames the live national question as whether commercial landlords who reject a tenant’s repudiation have a duty to mitigate; the appeal was heard on <strong>February 18, 2026</strong> and the decision was still <strong>reserved</strong> as of the docket available on July 15, 2026. Until the Supreme Court says otherwise, BC authorities commonly cited in this area—especially <strong>Highway Properties</strong>, <strong>Transco Mills</strong>, and <strong>Anthem</strong>—support the proposition that when the landlord <strong>affirms the lease</strong> and sues for rent as it comes due, the landlord is generally <strong>not required to mitigate in the same way as a party claiming damages after termination</strong>. That is a major reason not to casually accept a surrender or terminate the lease without advice.</p>
+          <p class="mp">The flip side is just as important. Once a landlord <strong>terminates</strong> or otherwise behaves in a way that amounts to accepting the tenant’s repudiation, the economics and remedies change. <em>Highway Properties</em> recognized a “fourth remedy” allowing a landlord, with proper notice, to terminate and still claim prospective damages, but the available claim and the need to account for re-leasing outcomes turn heavily on the lease wording and the elected remedy. Recent commentary around <em>Aphria</em> and related cases underscores that this is exactly where the law is under review and where sloppy election language can cost landlords leverage. <strong>Before sending any default, surrender, or possession letter, BC counsel should confirm which remedy is actually being chosen and what rights that preserves or waives.</strong></p>
+          <p class="mp">On assignment and sublease structure, one additional legal point matters a lot in negotiation: <strong>an original tenant is often not automatically released on assignment</strong> unless the landlord gives an express written release. In BC practice notes, that continuing liability is typically described as the assignor remaining liable, often akin to a surety, absent an express release. That is one reason a landlord can be cooperative on consent without giving away too much: the landlord can approve a replacement <strong>and still keep the original tenant on the hook</strong> unless the landlord chooses otherwise.</p>
+
+          <h2 class="mh2" id="m4">What each option really means</h2>
+          <p class="mp"><strong>Holding the tenant to the lease</strong> is the correct default until a better papered solution exists. It does not commit the landlords to litigation or inflexibility; it simply preserves leverage. In the current BC posture, that matters because affirming the lease rather than terminating it aligns with the line of cases that has been favourable to landlords on rent collection without a classic mitigation duty. The practical downside is collection risk: a “strict” stance only works if the tenant remains solvent enough that the covenant still matters.</p>
+          <p class="mp"><strong>Assignment</strong> is usually the cleanest cooperative solution if the tenant can actually deliver it. The right way to view assignment is not as a favour to the tenant but as a <strong>tenant obligation to solve its own problem</strong>. The landlords can say yes to an assignee that is at least as good economically, while preserving original-tenant liability unless they deliberately release it. If market rent has risen, assignment can also be a place where a lease’s recapture or transfer-profit clause becomes valuable—if, and only if, the lease contains it. <strong>BC counsel must review the transfer clause before any consent process starts.</strong></p>
+          <p class="mp"><strong>Sublease</strong> is weaker than assignment for this situation. It keeps the current tenant liable, which is good, but it also layers in more complexity and often a thinner buyer pool because subtenants know they are downstream from the head lease. In a market where average days on market have stretched and sublease competition exists, sublease can work as a bridge, but it is usually not the best route if the real objective is a clean landlord exit by sale.</p>
+          <p class="mp"><strong>Lease surrender / buyout</strong> is where many landlords accidentally donate value. The disciplined rule is simple: <strong>no release unless the payment covers the landlords’ expected economic loss, transaction costs, and risk.</strong> A surrender can be brilliant if it unlocks a vacant-possession owner-user sale or a materially better lease; it is terrible if it merely transfers vacancy risk and leasing costs from the tenant to the landlords for free. The surrender price should therefore be based on a formula, not on sympathy.</p>
+          <p class="mp"><strong>Selling with the lease in place</strong> works best when the lease itself is the asset. If the current tenant is creditworthy, the rent is near or above market, the remaining term is meaningful, and the lease form is clean, an investor may pay aggressively at current Vancouver industrial cap rates. If, however, the tenant is openly trying to leave and may need concessions to move, the lease is no longer premium income; it looks like a rollover problem. In that case, the investor buyer often prices the asset as a short-WALT re-lease situation rather than as stabilized core income.</p>
+          <p class="mp"><strong>Selling vacant to an owner-user</strong> is often the highest-value expression for a building like this. Metro Vancouver industrial remains supply constrained, and current transaction evidence plus asking-sale benchmarks suggest end-user pricing can be very strong. The trade-off is operational: you need either actual vacant possession or a legally certain surrender/closing structure, which means the tenant’s move timing and the sale process must be choreographed carefully.</p>
+
+          <h2 class="mh2" id="m5">How to price a surrender properly</h2>
+          <p class="mp">A top landlord-rep broker and BC lease lawyer would usually start with the formula shown above: present value of remaining contractual rent and any non-neutral fixed obligations, plus expected downtime and carry costs, plus tenant-improvement costs to secure a replacement, plus leasing commissions, plus legal, marketing, restoration, and demising costs, plus a risk premium, minus only those re-leasing proceeds you are willing to credit, and only to the extent they are real rather than hypothetical.</p>
+          <p class="mp">The most important negotiation principle is this: <strong>do not give credit for speculative upside unless the upside is being delivered contemporaneously.</strong> A hard-line lawyer’s position is that if there is no signed replacement lease or binding sale, the landlords should not reduce the surrender price based on “maybe you’ll lease it at a higher rent.” A top broker may take a more commercial view and offer some risk-adjusted credit for probable re-leasing if the market evidence is strong. The investment-sales broker may go further still and say that if a funded surrender unlocks a clearly higher vacant-possession sale, the landlords may rationally accept a lower surrender payment because the sale premium finishes the make-whole. The wealth/tax advisor will typically ask a separate question: <strong>which option best protects retirement income certainty, not just gross value?</strong></p>
+
+          <h2 class="mh2" id="m6">Worked illustrative example</h2>
+          <p class="mp">This example is <strong>illustrative only</strong> and should be replaced with broker and appraiser inputs tied to the actual lease. Assumptions: premises of roughly <strong>20,000 SF</strong>; remaining term about <strong>4 years</strong>; contract net rent <strong>slightly above market asking</strong>, stated here only as that relationship; market asking net rent of <strong>C$19.03/SF</strong> per Q2 2026 Colliers, in line with CBRE’s high-C$19 range; an <strong>8%</strong> discount rate; <strong>9 months</strong> of downtime; <strong>3 months</strong> free rent to a replacement; TI allowance of <strong>C$12/SF</strong>; leasing commission of <strong>4.5%</strong> of the new base-rent term; <strong>C$40,000</strong> of legal, marketing, and restoration; and a risk premium of <strong>C$100,000–200,000</strong>.</p>
+          <p class="mp">Using those assumptions, the present value of the remaining contractual base rent lands near <strong>C$1.3 million</strong>. Crediting a re-lease after nine months at market asking, net of the free rent, the risk-adjusted value of replacement rent over the same window is roughly <strong>C$0.9 million</strong>. The economic shortfall is therefore about <strong>C$0.4 million</strong> before costs. The above-market premium widens that shortfall, because the premium is part of what is being surrendered. Add TI of about <strong>C$240,000</strong>, commissions of roughly <strong>C$70,000</strong>, <strong>C$40,000</strong> of legal and marketing, and the risk premium, and the cooperative-but-disciplined surrender range lands at roughly <strong>C$0.9 million to C$1.0 million</strong>. The range rises if restoration or demising costs are material, if downtime runs longer, or if the re-leasing story weakens.</p>
+          <p class="mp">A stricter legal posture produces a bigger number. If the landlords give <strong>no</strong> credit for future re-leasing until a replacement is actually signed, the starting point is the full present value of the remaining rent plus costs, roughly <strong>C$1.8 million to C$2.0 million</strong> here. That is why many “reasonable” surrender negotiations fail: the tenant is thinking in terms of a modest exit fee, while the landlord’s real economic exposure is several times larger.</p>
+
+          <h2 class="mh2" id="m7">Broker reset and disposition strategy</h2>
+          <p class="mp">The current brokers’ lack of results does not automatically mean the asset is flawed. It may simply mean the process was misaligned with the market. Right now, the market is showing <strong>longer leasing periods</strong>, softer rents than peak, and meaningful segmentation by size and submarket. If the brokers pursued the space as a generic lease-up, priced to yesterday’s market, marketed the property as one story instead of three, or failed to reach the right buyer pool—especially owner-users and private industrial investors—the absence of a sublease or sale is explainable. In Q2 2026, Colliers reported average industrial days on market at <strong>350 days</strong>, which is a warning sign that passive marketing is not enough.</p>
+          <p class="mp">The right reset is a <strong>disciplined exclusive dual-track mandate</strong>, not an open listing. In commercial practice, open listings often dilute accountability and discourage brokers from investing real money and senior attention. Exclusive structures, by contrast, support broker commitment, coordinated messaging, and direct control of pricing and buyer qualification. For this asset, the best version is usually one of two forms. Either: <strong>one brokerage platform</strong> with an elite industrial leasing broker plus an investment-sales broker working off one playbook; or <strong>a co-list</strong> where each broker has a clearly defined lane, pre-agreed fee split, and one voice to the market. The mandate should be <strong>120 to 180 days</strong>, with hard decision gates at <strong>30, 60, and 90 days</strong>, not a vague long exclusive. The agreement should define: sale fee; lease fee; whether a leasing commission is still payable if a sale happens during the term; a protection period; approval rights over materials; and minimum weekly reporting. <strong>BC counsel should review the listing agreement.</strong></p>
+          <p class="mp">A best-in-class disposition package should include the basics and the non-obvious. The basics are obvious: photos, floor plan, rent roll, lease abstract, title, survey, zoning, property taxes, environmental reports, and operating history. The non-obvious items are what will actually move sophisticated buyers: <strong>parcel map showing the two legal lots; a redemise feasibility memo with budget; heavy-power details; loading, grade/dock count, yard and parking data; office ratio; clear heights; permit/code history for the combined space; and a concise memo that explains three buyer cases—leased-fee income, vacant owner-user, and potential two-parcel split.</strong> That is how you stop marketing “a building” and start marketing <strong>optionality</strong>.</p>
+          <p class="mp" style="margin-bottom:10px;">When interviewing new brokers, press for proof, not charisma:</p>
+          <div style="margin:0 0 14px;display:flex;flex-direction:column;gap:8px;max-width:66ch;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">the five most relevant recent industrial sales and leases for 20,000–50,000 SF product and why each matters here</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">the ten most likely owner-users, private investors, and family offices by name or type</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">a price opinion under all three scenarios</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">the first 21 days’ deliverables</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">personally closed owner-user sales in the last 24 months</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">the plan for tenant cooperation, confidentiality, showings, and estoppels</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">a hard recommendation on combined versus split, with evidence</p></div></div>
+          <p class="mp">If a broker cannot answer crisply, they are not the right team for a retirement-asset decision of this importance.</p>
+
+          <h2 class="mh2" id="m8">Negotiation playbook</h2>
+          <p class="mp">The posture you want is: <strong>“We will be helpful, but we will not lose skin.”</strong> That is both commercially credible and legally safer than either hostility or softness. The opening message should be that the landlords understand the move makes business sense for the tenant, but the lease is a retirement-income asset and cannot simply be handed back.</p>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.5;color:#0A0A0A;border-left:3px solid #0A0A0A;padding:2px 0 2px 20px;margin:0 0 18px;max-width:62ch;">We understand why a larger location is the right move for your business, and we are willing to be constructive. The lease remains in full force and effect. If you want an early exit, there are three routes we are prepared to discuss: a landlord-approved assignment, a landlord-approved sublease with you remaining liable, or a lease surrender supported by a payment that leaves us economically whole. Until one of those paths is fully documented and funded, nothing changes under the lease.</p>
+          <p class="mp" style="margin-bottom:10px;">The lowest-cost concessions that genuinely help the tenant—without gifting value—are administrative and timing concessions, not rent concessions:</p>
+          <div style="margin:0 0 18px;display:flex;flex-direction:column;gap:8px;max-width:66ch;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">fast turnaround on a complete assignment/sublease package</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">a written checklist of exactly what financial and legal information is required for consent</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">reasonable access for showings and broker signage</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">quick delivery of estoppel certificates and landlord information for a business-sale process</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">allowing staged move-out timing if rent remains fully current</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">permitting the tenant to market the business and/or the lease, subject to landlord approval rights</p></div></div>
+          <p class="mp" style="margin-bottom:10px;">The concessions to <strong>firmly decline</strong> are the ones that move economic risk from the tenant to the landlords:</p>
+          <div style="margin:0 0 18px;display:flex;flex-direction:column;gap:8px;max-width:66ch;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">permanent rent reductions or free rent before a replacement or surrender is secured</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">landlord-funded tenant improvements for the tenant’s new building</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">release of the tenant before an assignee is in place or a surrender payment is received</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">speculative credits based on hoped-for future re-leasing</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">informal possession hand-back, key return, or “temporary vacancy” arrangements not papered by counsel</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;">the landlord taking over responsibility to find the replacement business operator as though it were a franchise transition</p></div></div>
+          <p class="mp" style="margin-bottom:10px;">A sensible fallback ladder:</p>
+          <div style="margin:0 0 18px;display:flex;flex-direction:column;gap:8px;max-width:66ch;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Fallback A</strong> · approve a qualified assignment, keep the original tenant liable unless released for value.</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Fallback B</strong> · approve a sublease, with the current tenant fully liable and responsible for its own concessions.</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Fallback C</strong> · accept a surrender only if the tenant funds a make-whole payment or if the surrender closes simultaneously with a sale or new lease that protects economics.</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:17px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Walk-away line</strong> · no unsecured release, no below-cost surrender, and no termination that weakens the landlords’ remedies without a compensating economic upside.</p></div></div>
+          <p class="mp">If the tenant pushes emotionally—“we’ve been here a long time,” “we’ve grown,” “we need relief to make the move”—the right answer is supportive but unmoved:</p>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.5;color:#0A0A0A;border-left:3px solid #0A0A0A;padding:2px 0 2px 20px;margin:0 0 18px;max-width:62ch;">We are genuinely pleased your business has grown. We are prepared to move quickly on any workable solution you bring us. But because this building is our retirement income, we cannot absorb your expansion costs. Bring us a strong assignee, a strong subtenant, or a funded surrender proposal, and we will review it promptly and fairly.</p>
+
+          <h2 class="mh2" id="m9">Tax and retirement-income lens</h2>
+          <p class="mp">At a high level, a Canadian sale of a depreciable industrial property can trigger <strong>both capital gains and recapture of CCA</strong>. CRA guidance is explicit that on depreciable property, a seller may have a <strong>capital gain</strong> and may also need to include <strong>recapture of CCA</strong> in income if the undepreciated capital cost balance goes negative after the disposition. Recapture is generally far less friendly than a capital gain because it is brought back into income rather than benefiting from capital-gains treatment. If the building has been held for many years and CCA was claimed aggressively, the recapture bill can be material. <strong>A Canadian tax advisor is required before choosing any exit path.</strong></p>
+          <p class="mp">The current federal capital-gains regime is another reason to get current tax advice rather than relying on old assumptions. CRA’s 2026 materials note that the federal government had deferred the proposed increase in the capital-gains inclusion rate and later announced that the proposed increase was <strong>cancelled</strong>; the CRA’s current materials therefore still reflect the <strong>one-half inclusion rate</strong> rather than the previously proposed increase. That said, tax planning around the vendor’s entity structure—individual ownership, corporation, or trust—can still substantially change the after-tax result.</p>
+          <p class="mp">If the owners do sell and receive proceeds over time rather than all at once, CRA rules allow a <strong>capital gains reserve</strong> in certain cases, often relevant in real-estate deals involving deferred proceeds or vendor financing; the reserve generally lets a seller spread the capital gain over up to <strong>five years</strong>. That does <strong>not</strong> eliminate tax; it can simply help with timing. CRA also notes that certain transfers to an <strong>alter ego trust</strong> or joint spousal/common-law partner trust can occur on a rollover basis, and that an alter ego trust is available only where the settlor was <strong>65 or older</strong> when the trust was created. These structures can be useful for probate, privacy, incapacity, and estate-planning objectives, but they are not casual documents and they do not automatically solve the income-tax problem of an outright third-party sale.</p>
+          <p class="mp">From a retirement-income perspective, the options separate into two buckets. <strong>Lease-preserving options</strong>—hold firm, assignment, sublease—preserve monthly cash flow if they work, but they extend exposure to tenant credit risk, rollover risk, and future market work. <strong>Exit options</strong>—surrender plus re-lease or sale, especially vacant owner-user sale—convert the building from an income-producing asset into a cash pool that must then be reinvested. That can be attractive if the owners are truly “complete” with the asset, but it replaces lease certainty with portfolio-management risk. The right choice therefore depends not only on gross price but on after-tax proceeds, reinvestment plan, and how much volatility the owners are willing to take on in retirement. <strong>A Canadian tax and wealth-planning professional is required before acting.</strong></p>
+
+          <h2 class="mh2" id="m10">Recommended sequence</h2>
+          <p class="mp"><strong>First, freeze the legal position.</strong> Have BC lease counsel review the lease immediately for: assignment/subletting language; recapture rights; default and termination remedies; acceleration/prospective-loss language; restoration; guaranties; estoppel obligations; arbitration; and anything that could make a casual email look like acceptance of surrender. Until that review happens, communications with the tenant should consistently say the lease remains in force and that the landlords are prepared to review structured proposals only.</p>
+          <p class="mp"><strong>Second, replace the brokerage team and launch a dual-track campaign.</strong> Do not roll into another soft mandate with the current brokers by default. Appoint a senior industrial landlord-rep broker plus a proven industrial investment-sales broker on a 120–180 day exclusive with explicit performance gates. Their first deliverable should be a three-case opinion of value: leased-fee income sale, vacant-possession owner-user sale, and two-parcel/redemise alternative.</p>
+          <p class="mp"><strong>Third, put the burden back where it belongs.</strong> Tell the tenant, in writing, that if it wants out early, it must choose one of three tracks: bring an assignee, bring a subtenant, or request a surrender priced on a make-whole basis. Require the tenant to provide the replacement party, financials, and business-use details, and make clear that landlord approval will be prompt but not automatic. That posture is cooperative, commercially reasonable, and consistent with current BC landlord leverage.</p>
+          <p class="mp"><strong>Fourth, make the surrender number real.</strong> Before any negotiation, calculate an internal surrender floor using the formula above and actual lease data. Then create two numbers: a <strong>strict legal floor</strong> with no speculative credit for future re-leasing, and a <strong>commercial settlement range</strong> that you would accept only if linked to a simultaneous replacement or sale. This prevents emotionally driven concessions.</p>
+          <p class="mp"><strong>Fifth, prioritize the vacant-possession value test.</strong> Because owner-user demand may well price this building above an investor leased-fee sale, the new broker team should test vacant-possession demand immediately. If the owner-user market response is materially stronger than the investment-sale response, that becomes the north star: the landlords can then negotiate any surrender or bridge arrangement backward from a target sale price rather than forward from the tenant’s affordability story.</p>
+          <p class="mp"><strong>Sixth, do not spend money on redemise yet—but do price it.</strong> Commission the code, title, utility, and construction workup now, because it creates negotiating leverage and buyer confidence. But do not physically split the property unless the marketing process shows that the value gain clearly exceeds the cost and complexity.</p>
+          <p class="mp"><strong>So what / now what:</strong> the immediate move is a <strong>broker-and-counsel reset</strong>, not a concession. Keep the lease alive, force the tenant to solve its own exit, and market the property in parallel for the outcome you actually prefer: a clean sale. If the tenant delivers a qualified assignee or funds a true make-whole surrender, take it. If not, the landlords should preserve the rent claim while the new team proves whether the highest value lies in a leased-fee sale, a vacant owner-user sale, or a later split-parcel execution. That is the posture that is cooperative in tone, hard on economics, and most likely to turn a tenant problem into a retirement-asset exit.</p>
+        </div>
+      </sc-if>
+      <div class="foot">
+        <button onClick="{{ goPlan }}" class="fprev">The plan</button>
+        <span></span>
+      </div>
+    </section>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="border-top:1px solid #0A0A0A;">
+    <div style="max-width:1080px;margin:0 auto;padding:24px clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="border-left:3px solid #D64A1F;padding:4px 0 4px 16px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6862;">Private working paper · prepared for Adam and Trudy Mahler · Dark Horse Works</span>
+      </div>
+      <a href="Replace Before Release.dc.html" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;text-decoration:underline;text-underline-offset:3px;align-self:center;">Back to the site</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  KEY = 'dhw.mahler.brief.v1';
+  SURF = ['over', 'market', 'numbers', 'plan', 'memo'];
+  state = this.load();
+  load() {
+    const d = { v: 1, surface: 'over' };
+    try {
+      const s = JSON.parse(localStorage.getItem(this.KEY));
+      if (s && s.v === d.v && this.SURF.indexOf(s.surface) >= 0) return Object.assign({}, d, s);
+    } catch (e) {}
+    return d;
+  }
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); } catch (e) {} }
+  update(u) { this.setState(u, () => this.save()); }
+  componentDidMount() {
+    const h = (window.location.hash || '').replace('#', '');
+    if (h && this.SURF.indexOf(h) >= 0) this.update(() => ({ surface: h }));
+    this._onKey = (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      const t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (ev.key >= '1' && ev.key <= '5') { this.go(this.SURF[parseInt(ev.key, 10) - 1]); ev.preventDefault(); }
+    };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  go(surface) { this.update(() => ({ surface })); window.scrollTo(0, 0); }
+  renderVals() {
+    const s = this.state;
+    const MONO = "'JetBrains Mono',monospace";
+    const flags = { over: s.surface === 'over', market: s.surface === 'market', numbers: s.surface === 'numbers', plan: s.surface === 'plan', memo: s.surface === 'memo' };
+    const labels = { over: 'Overview', market: 'Market', numbers: 'The numbers', plan: 'The plan', memo: 'The memo' };
+    const navItems = this.SURF.map((key, i) => {
+      const active = s.surface === key;
+      return {
+        key, label: labels[key], num: String(i + 1).padStart(2, '0'),
+        onClick: () => this.go(key),
+        style: { background: 'none', border: 'none', padding: '8px 8px', display: 'flex', alignItems: 'center', gap: '6px', color: active ? '#0A0A0A' : '#6B6862', borderBottom: active ? '2px solid #D64A1F' : '2px solid transparent', transition: 'color 150ms ease' },
+        hoverStyle: { color: '#0A0A0A' },
+        numStyle: { fontFamily: MONO, fontSize: '10px', color: active ? '#D64A1F' : '#C8C4BB' }
+      };
+    });
+    const idx = this.SURF.indexOf(s.surface);
+    return {
+      flags, navItems,
+      progressPct: idx < 0 ? '0%' : Math.round(((idx + 1) / this.SURF.length) * 100) + '%',
+      goOver: () => this.go('over'), goMarket: () => this.go('market'), goNumbers: () => this.go('numbers'),
+      goPlan: () => this.go('plan'), goMemo: () => this.go('memo'),
+      onTocJump: (e) => {
+        e.preventDefault();
+        const el = document.getElementById(e.currentTarget.getAttribute('data-target'));
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 76);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

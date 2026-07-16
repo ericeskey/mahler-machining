@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Replace Before Release · Dark Horse Works</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#F2F0EB;color:#0A0A0A;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  *,*::before,*::after{box-sizing:border-box;}
+  button{font-family:inherit;cursor:pointer;}
+  textarea,input{font-family:inherit;}
+  a{color:#0A0A0A;}
+  a:hover{color:#0A0A0A;}
+  ::selection{background:#0A0A0A;color:#F2F0EB;}
+  .psg{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 20px;margin-top:22px;}
+  .pc{flex:1 1 46ch;max-width:66ch;display:flex;flex-direction:column;gap:14px;}
+  .pb{font-size:18px;line-height:1.68;color:#0A0A0A;margin:0;}
+  .pq{font-family:'Instrument Serif',Georgia,serif;font-size:21px;line-height:1.45;color:#0A0A0A;border-left:3px solid #0A0A0A;padding:2px 0 2px 20px;margin:0;}
+  .eh2{font-size:24px;font-weight:700;letter-spacing:-0.015em;line-height:1.25;margin:44px 0 0;max-width:60ch;}
+  .toc{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.02em;color:#0A0A0A;text-decoration:underline;text-underline-offset:4px;}
+  .flg{background:none;border:none;padding:0;margin-left:auto;margin-top:6px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.05em;color:#6B6862;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;}
+  .flg .fl1{display:none;}
+  .flg[data-flagged="true"] .fl1{display:inline;}
+  .flg[data-flagged="true"] .fl0{display:none;}
+  .flg[data-flagged="true"]{color:#D64A1F !important;text-decoration:none !important;}
+  [data-flagmode="off"] .flg:not([data-flagged="true"]){display:none;}
+  .icoSun{display:none;}
+  html[data-theme="dark"] .icoSun{display:block;}
+  html[data-theme="dark"] .icoMoon{display:none;}
+  html[data-theme="dark"]{background:#0A0A0A;}
+  html[data-theme="dark"] body{filter:invert(1) hue-rotate(180deg);}
+  html[data-fs="1"] body{zoom:1.15;}
+  html[data-fs="2"] body{zoom:1.3;}
+  @keyframes fadeRise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  @media print{
+    @page{size:letter;margin:0.7in;}
+    [data-print="hide"]{display:none !important;}
+    .flg{display:none !important;}
+    html,body{background:#fff !important;}
+    body{filter:none !important;zoom:1 !important;}
+  }
+</style>
+</helmet>
+
+<div data-screen-label="Replace Before Release" style="min-height:100vh;background:#F2F0EB;">
+
+  <!-- masthead rule -->
+  <div data-print="hide" style="height:3px;background:#0A0A0A;width:100%;"></div>
+
+  <!-- NAV -->
+  <header data-print="hide" style="position:sticky;top:0;z-index:50;background:#F2F0EB;border-bottom:1px solid #C8C4BB;">
+    <div style="max-width:1180px;margin:0 auto;padding:14px clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <button onClick="{{ goEngage }}" style="background:none;border:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px;">
+        <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.14em;color:#0A0A0A;">DARK HORSE WORKS</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;">Replace before release</span>
+      </button>
+      <nav style="display:flex;align-items:stretch;gap:2px;flex-wrap:wrap;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="8">
+          <button onClick="{{ n.onClick }}" style="{{ n.style }}" style-hover="{{ n.hoverStyle }}">
+            <span style="{{ n.numStyle }}">{{ n.num }}</span>
+            <span style="font-size:14px;font-weight:500;">{{ n.label }}</span>
+          </button>
+        </sc-for>
+      </nav>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button onClick="{{ goCrux }}" style="{{ cruxLinkStyle }}" style-hover="{{ ghostHoverG }}">The crux</button>
+        <button onClick="{{ onFs }}" title="Text size" style="background:none;border:none;padding:8px;color:#0A0A0A;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;line-height:1;letter-spacing:-0.01em;" style-hover="{{ ghostHover }}">Aa</button>
+        <button onClick="{{ onTheme }}" title="Dark or light" style="background:none;border:none;padding:8px;color:#0A0A0A;display:flex;align-items:center;" style-hover="{{ ghostHover }}"><svg class="icoMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icoSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+      </div>
+    </div>
+    <div style="height:2px;background:#E6E3DC;width:100%;">
+      <div style="height:2px;background:#D64A1F;width:{{ progressPct }};transition:width 300ms cubic-bezier(0.2,0.8,0.2,1);"></div>
+    </div>
+  </header>
+
+  <!-- ================= LANDING ================= -->
+  <sc-if value="{{ flags.engage }}" hint-placeholder-val="{{ true }}">
+    <main data-screen-label="Landing" style="max-width:1180px;margin:0 auto;padding:clamp(48px,8vh,96px) clamp(20px,5vw,72px) 96px;">
+      <div style="max-width:62ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Dark Horse Works · for Adam and Trudy Mahler</span>
+        <h1 style="font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1.0;letter-spacing:-0.035em;margin:24px 0 0;text-wrap:balance;">What we heard, what it turns on, and four short essays.</h1>
+        <p style="font-size:19px;line-height:1.55;color:#4A4A4A;margin:32px 0 0;max-width:62ch;">You asked how to help a growing tenant leave without handing them your retirement to do it. This is that thinking, written down, for you and for the people advising you.</p>
+      </div>
+
+      <div style="margin-top:48px;border:1px solid #0A0A0A;background:#E6E3DC;padding:28px;max-width:720px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">The short version</span>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(26px,3.4vw,34px);line-height:1.15;color:#0A0A0A;margin:12px 0 0;">Replace before release.</p>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">1</span><p style="font-size:16px;line-height:1.6;color:#0A0A0A;margin:0;">The four years left on the lease are retirement income, not spare space. They stay in force.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">2</span><p style="font-size:16px;line-height:1.6;color:#0A0A0A;margin:0;">Any exit can work: a sale, a lease transfer, a sublease, or a paid buyout. Each is fine once something of equal or better value has closed first.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">3</span><p style="font-size:16px;line-height:1.6;color:#0A0A0A;margin:0;">Help the move, clear the lane, coordinate the handoff. Just never let the income hit the ground between one source and the next.</p></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;">
+          <button onClick="{{ goListen }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:15px 26px;font-size:15px;font-weight:500;letter-spacing:-0.01em;" style-hover="{{ btnDarkHover }}">Start with the readback</button>
+          <button onClick="{{ goCrux }}" style="background:none;border:1px solid #0A0A0A;color:#0A0A0A;padding:14px 24px;font-size:15px;" style-hover="{{ ghostHoverG }}">Read the crux analysis</button>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;border-top:1px solid #0A0A0A;padding-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 48px;max-width:980px;">
+        <div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B6862;">How this works</span>
+        </div>
+        <p style="font-size:16px;line-height:1.6;color:#4A4A4A;margin:0;max-width:60ch;">Eight cards on what we understood, each one able to open into fuller detail, each one yours to correct. A short bridge into what matters most. Then the essays. At the end, a standing offer and a record of everything you affirmed or changed.</p>
+      </div>
+
+      <div style="margin-top:48px;border-left:3px solid #0A0A0A;padding:4px 0 4px 24px;max-width:62ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">Yours to keep</span>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:21px;line-height:1.4;color:#0A0A0A;margin:10px 0 0;">The essays and the reasoning behind them belong to you. If any of it is worth a conversation, you know where we are.</p>
+      </div>
+
+
+      <div style="margin-top:96px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#6B6862;">
+        <span>Listen</span><span style="color:#C8C4BB;">→</span><span>Bridge</span><span style="color:#C8C4BB;">→</span><span>Essay I</span><span style="color:#C8C4BB;">→</span><span>Essay II</span><span style="color:#C8C4BB;">→</span><span>Essay III</span><span style="color:#C8C4BB;">→</span><span>Essay IV</span><span style="color:#C8C4BB;">→</span><span>Close</span>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= CRUX ================= -->
+  <sc-if value="{{ flags.crux }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="The crux" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="border-bottom:1px solid #0A0A0A;padding-bottom:24px;max-width:66ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Off the spine · straight to the point</span>
+        <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.05;letter-spacing:-0.025em;margin:16px 0 0;">Why this plan, and not the obvious ones.</h2>
+        <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:18px 0 0;max-width:64ch;">This is the analysis everything else here was built from, in one page. If you read only one thing, read this.</p>
+      </div>
+
+      <section style="margin-top:40px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">The diagnosis</span>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;">What you want, what is actually happening, and the question underneath.</p>
+        <div style="margin-top:16px;display:flex;flex-direction:column;">
+          <div style="border-top:1px solid #C8C4BB;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862;">What you want</span><p style="font-size:16px;line-height:1.55;margin:0;">Sell cleanly, protect the value, simplify the retirement.</p></div>
+          <div style="border-top:1px solid #C8C4BB;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862;">The surface problem</span><p style="font-size:16px;line-height:1.55;margin:0;">A growing tenant wants out about four years early.</p></div>
+          <div style="border-top:1px solid #C8C4BB;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862;">The second problem</span><p style="font-size:16px;line-height:1.55;margin:0;">The brokers have produced no sale and no replacement, and the listing is expiring.</p></div>
+          <div style="border-top:1px solid #C8C4BB;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862;">The hard limit</span><p style="font-size:16px;line-height:1.55;margin:0;">The building is retirement income. An uncontrolled gap in that income is unacceptable.</p></div>
+          <div style="border-top:1px solid #C8C4BB;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862;">Your power</span><p style="font-size:16px;line-height:1.55;margin:0;">The lease itself, your consent over any transfer or sublease, ownership of the building, control of sale timing, and the tenant’s urgency.</p></div>
+          <div style="border-top:1px solid #0A0A0A;padding:12px 0;display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:4px 16px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#D64A1F;">The real question</span><p style="font-size:16px;line-height:1.55;font-weight:700;margin:0;">How to replace the value of the four remaining lease years with something equal or better, before any release.</p></div>
+        </div>
+        <div style="margin-top:24px;border-left:3px solid #0A0A0A;padding:4px 0 4px 22px;">
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(20px,2.6vw,25px);line-height:1.35;color:#0A0A0A;margin:0;">You cannot control market prices or a buyer’s bank. You fully control whether, when, and at what threshold the tenant is released. The plan lives entirely inside what you control.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:76ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">The answer</span>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">What feels uncomfortable is not the tenant leaving. It is the chance that your instinct to be decent quietly turns into financing someone else’s growth with your retirement. You do not have to choose between being kind and being protected. You only have to get the sequence right.</p>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.3;color:#0A0A0A;margin:18px 0 0;max-width:60ch;">No release until the replacement is binding, funded, and ready to close.</p>
+        <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+          <div style="border:1px solid #C8C4BB;background:#F2F0EB;padding:24px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">The wrong sequence</span>
+            <p style="font-size:16px;line-height:1.62;color:#0A0A0A;margin:12px 0 0;">The machines are gone and every footstep echoes. No rent arrives, but taxes, insurance, and maintenance still do, while the tenant’s growth story continues somewhere else. That silence is what an unfunded concession sounds like.</p>
+          </div>
+          <div style="border:1px solid #0A0A0A;background:#E6E3DC;padding:24px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">The right sequence</span>
+            <p style="font-size:16px;line-height:1.62;color:#0A0A0A;margin:12px 0 0;">A relay. The lease is the baton, and the tenant is carrying it now. Ahead, another hand: a buyer, a qualified replacement, or funded cash. The new grip closes first. Only then does the old hand let go. The baton never touches the ground.</p>
+          </div>
+        </div>
+        <p style="font-size:16px;line-height:1.62;margin:24px 0 0;max-width:70ch;">You do not need this tenant to stay. You need the value of the lease to stay intact until it changes into another acceptable form. That form can be any of five things:</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">1</span><p style="font-size:16px;line-height:1.55;margin:0;">A sale price that reflects the lease as income.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">2</span><p style="font-size:16px;line-height:1.55;margin:0;">A premium sale to a buyer who moves in, closing at the same moment as a fully funded buyout.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">3</span><p style="font-size:16px;line-height:1.55;margin:0;">A qualified business that takes over the lease.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">4</span><p style="font-size:16px;line-height:1.55;margin:0;">A replacement tenant on a new lease with equal or better terms.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">5</span><p style="font-size:16px;line-height:1.55;margin:0;">A buyout cheque large enough to cover the gap and the risk.</p></div>
+        </div>
+        <p style="font-size:16px;line-height:1.62;margin:18px 0 0;max-width:70ch;">The plan is backed by real power, because the lease holds until you sign otherwise. It keeps all five doors open until real offers show which pays best. It lets you cooperate fully, with access, information, and quick answers, without paying for anyone else’s expansion. And it adapts: if the tenant weakens, pivot to a faster exit; if a move-in buyer appears, take the premium; if investor pricing is strong, sell with the lease running.</p>
+      </section>
+
+      <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">Nine framings, scored</span>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:66ch;">Every way this problem can be framed, scored against five tests: protects the income, keeps every sale option alive, keeps you in control, moves fast, and stays cooperative. It matters because the plan should win an argument, not a coin toss. It sits folded because the answer above is the point; open it when someone asks what else was considered.</p>
+        <button onClick="{{ onCruxFrames }}" style="background:none;border:1px solid #0A0A0A;color:#0A0A0A;padding:11px 20px;font-size:14px;margin-top:16px;" style-hover="{{ ghostHoverG }}">{{ cruxFramesLabel }}</button>
+        <sc-if value="{{ cruxFrames }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;max-width:76ch;display:flex;flex-direction:column;">
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#D64A1F;">1</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">96/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Replace before release</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Aims at the thing that matters, the value, and stays neutral about whether it arrives from a buyer, a replacement tenant, or a cheque. Keeps leverage while allowing full cooperation.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: it needs an honestly computed floor. Set the floor unrealistically and it becomes a disguised no.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">2</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">91/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Test the market three ways at once</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Price it sold with the tenant in place, sold empty, and re-rented. Market evidence replaces everyone’s opinions.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: three stories confuse buyers unless each track runs with its own materials and list.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">3</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">84/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Charge the move’s costs to the move</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Early release is something the tenant buys, by covering the empty months, fees, renovations, and risk its exit creates.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: compensation, not punishment. A number the tenant cannot pay helps nobody.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">4</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">79/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Fix the selling system, not just the broker</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Diagnose why the listing failed, price, positioning, configuration, process, or effort, before hiring anyone.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: “bad broker” is the easy answer and often the wrong one.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">5</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">74/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Judge by after-tax retirement income, not headline price</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">A high price can still buy a worse retirement once tax, costs, and reinvestment are counted.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: this is the test for choosing among deals, not a plan for creating them.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">6</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">69/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Treat the two lots as options, not a construction project</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Two buyers, a partial sale, a future split. Held as options, the parcels are leverage.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: legal separability is not physical separability. Splitting before demand is proven burns money.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">7</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">58/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Make the tenant own the search</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Puts responsibility exactly where it belongs, on the party that wants the change.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: responsibility is not control. The tenant optimizes for its own speed and cost, not your building’s value.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">8</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">56/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Hold them strictly to the lease</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">The legal default, and your fallback if nothing better arrives.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: purely defensive. It creates no sale, and a tenant in distress can end up worth less than a structured exit.</p></div></div>
+          <div style="border-top:1px solid #C8C4BB;border-bottom:1px solid #C8C4BB;padding:16px 0;display:grid;grid-template-columns:64px 1fr;gap:4px 18px;"><div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:1;color:#0A0A0A;">9</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#0A0A0A;margin-top:4px;">42/100</div></div><div><p style="font-size:17px;font-weight:700;margin:0;">Sell fast</p><p style="font-size:15.5px;line-height:1.55;margin:6px 0 0;">Clear, and emotionally attractive after decades of holding.</p><p style="font-size:14px;line-height:1.5;color:#6B6862;margin:6px 0 0;">The catch: “sell” is a destination and “fast” is a discount.</p></div></div>
+        </div>
+        <p style="font-size:16px;line-height:1.6;color:#0A0A0A;margin:18px 0 0;max-width:66ch;">Framings 7, 8, and 9 are the three instincts from your own cards. None of them is wrong. Each is a piece of the winning framing rather than the whole of it, and the plan keeps all three: the tenant carries the burden, the lease stays the fallback, and the sale stays the goal.</p>
+        </sc-if>
+      </section>
+
+      <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">What sounds strategic but is not</span>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;">Five lines you will hear, from friends, brokers, or your own late-night thinking. Each holds a truth and misses the point.</p>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px;">
+          <p style="font-size:16px;line-height:1.6;margin:0;"><strong>“The tenant must solve this.”</strong> Right about responsibility, silent about control. Keep the standards, economics, and timing in your hands while they do the legwork.</p>
+          <p style="font-size:16px;line-height:1.6;margin:0;"><strong>“You need a better broker.”</strong> Maybe. But switching without a diagnosis reproduces the same result with a new logo.</p>
+          <p style="font-size:16px;line-height:1.6;margin:0;"><strong>“The two lots are the answer.”</strong> They are an option worth pricing, not a plan. Test demand before touching a wall.</p>
+          <p style="font-size:16px;line-height:1.6;margin:0;"><strong>“Demand every remaining dollar.”</strong> The full rent is the opening reference, not always the best settlement. A rigid demand can block a deal worth more.</p>
+          <p style="font-size:16px;line-height:1.6;margin:0;"><strong>“Sell at the highest price.”</strong> The comparison that matters is after tax, after costs, after the money is reinvested, weighted by the odds the deal actually closes.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">The posture</span>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;">The words that carry the plan into the room. They matter because the position only holds if it is said warmly and without a gap in it.</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:16px;line-height:1.5;margin:0;">Warm toward the people.</p></div>
+          <div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:16px;line-height:1.5;margin:0;">Curious about the options.</p></div>
+          <div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:16px;line-height:1.5;margin:0;">Demanding about the economics.</p></div>
+          <div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:16px;line-height:1.5;margin:0;">Disciplined about the sequence.</p></div>
+        </div>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.5;color:#0A0A0A;border-left:3px solid #0A0A0A;padding:2px 0 2px 20px;margin:18px 0 0;">We support the company’s growth and will cooperate with a credible transition. The lease remains fully in force. We will consider a transfer, a sublease, a replacement lease, a negotiated buyout, or a sale, provided the deal replaces our economics, covers the costs the early exit creates, and closes at the same moment as any release.</p>
+        <p style="font-size:16px;line-height:1.6;margin:22px 0 0;font-weight:700;">The fallback ladder, best to default:</p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">1</span><p style="font-size:16px;line-height:1.55;margin:0;">The building sells with the lease in place.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">2</span><p style="font-size:16px;line-height:1.55;margin:0;">A move-in buyer closes at the same moment as a fully funded buyout.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">3</span><p style="font-size:16px;line-height:1.55;margin:0;">A qualified replacement or transfer delivers equal or better economics.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">4</span><p style="font-size:16px;line-height:1.55;margin:0;">A cash buyout clears your computed floor.</p></div>
+          <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">5</span><p style="font-size:16px;line-height:1.55;margin:0;">No acceptable replacement, no early release. The lease continues.</p></div>
+        </div>
+        <p style="font-size:16px;line-height:1.6;margin:22px 0 0;">When any proposal arrives, ask one question: <strong>who is holding the baton when this closes?</strong> If the answer is unclear, the proposal is incomplete. If the answer is still you, the risk has not moved.</p>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.5;color:#0A0A0A;border-left:3px solid #D64A1F;padding:2px 0 2px 20px;margin:22px 0 0;">We will help build a solution. We will not exchange an enforceable four-year income stream for an unfunded promise, a hoped-for tenant, or an empty building.</p>
+        <p style="font-size:13.5px;line-height:1.6;color:#6B6862;margin:22px 0 0;">Every legal point here rests on the lease’s exact words. Your BC lawyer confirms the rights, and your tax advisor prices the exits, before any of it is said across a table.</p>
+      </section>
+
+      <div style="margin-top:48px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#6B6862;">The rest of this site earns what this page asserts.</span>
+        <button onClick="{{ goListen }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:14px 24px;font-size:15px;font-weight:500;" style-hover="{{ btnDarkHover }}">Continue to the readback</button>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= LISTEN ================= -->
+  <sc-if value="{{ flags.listen }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Listen" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid #0A0A0A;padding-bottom:24px;">
+        <div style="max-width:62ch;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Listen · the second lock</span>
+          <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.05;letter-spacing:-0.025em;margin:16px 0 0;">The readback.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#0A0A0A;margin:16px 0 0;max-width:64ch;">This is what we understood, not a verdict on it. Affirm what lands, correct what does not, and add anything we missed at the end. Every card opens.</p>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0A0A0A;">{{ listenProgress }}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6862;margin-top:4px;">reviewed</div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <sc-for list="{{ listenRail }}" as="r" hint-placeholder-count="8">
+            <button onClick="{{ r.onClick }}" style="{{ r.style }}"></button>
+          </sc-for>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#6B6862;">{{ listenStepLabel }}</span>
+      </div>
+
+      <article style="margin-top:24px;max-width:800px;min-height:300px;border-top:1px solid #0A0A0A;padding:28px 0 0 24px;border-left:3px solid {{ listenCurrent.railColor }};">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:40px;letter-spacing:-0.03em;line-height:1;color:{{ listenCurrent.numColor }};">{{ listenCurrent.num }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:{{ listenCurrent.tagColor }};">{{ listenCurrent.tag }}</span>
+        </div>
+        <h3 style="font-size:clamp(26px,3.4vw,34px);font-weight:700;line-height:1.12;letter-spacing:-0.02em;margin:18px 0 0;max-width:26ch;">{{ listenCurrent.headline }}</h3>
+
+        <sc-if value="{{ listenCurrent.editing }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:62ch;">
+            <textarea value="{{ editDraft }}" onChange="{{ onEditChange }}" rows="5" style="width:100%;border:1px solid #0A0A0A;background:#fff;padding:12px;font-size:16px;line-height:1.55;color:#0A0A0A;resize:vertical;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <button onClick="{{ onSaveCorrection }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:8px 16px;font-size:13px;">Save correction</button>
+              <button onClick="{{ onCancelEdit }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:8px 16px;font-size:13px;">Cancel</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ lfCorrected }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size:18px;line-height:1.6;color:#0A0A0A;margin:18px 0 0;max-width:60ch;">{{ listenCurrent.correction }}</p>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6862;margin:10px 0 0;">Your correction · on the record</p>
+        </sc-if>
+
+        <sc-if value="{{ lf1 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">The property works as a single facility of roughly 20,000 square feet, but it is legally two parcels, the smaller of them about 5,000 square feet, with the dividing wall taken out. On paper it is two addresses. In daily use it is one room.</p></sc-if>
+        <sc-if value="{{ lf2 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">You built Mahler Machining over decades, sold the business about nineteen years ago, and kept the building. Since then the building has been the retirement decision, and the business has carried your name through two owners.</p></sc-if>
+        <sc-if value="{{ lf3 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">The company that bought the business about four years ago is your current tenant, still operating as Mahler Machining. Roughly a year ago they signed a five-year lease across both buildings. About four years remain.</p></sc-if>
+        <sc-if value="{{ lf4 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">Your lease is priced slightly above what the market charges today. That premium is something you would give up the day you release them, and it means any replacement tenant re-leases at a step down.</p></sc-if>
+        <sc-if value="{{ lf5 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">Their business has grown past the space. They need something much larger and want out of the remaining term. The move is right for their business. Whether its cost is yours is the open question.</p></sc-if>
+        <sc-if value="{{ lf6 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">You have made concessions over the years and you consider the agreement settled. You are not inclined to fund someone else’s expansion, and you do not see finding a replacement as your job.</p></sc-if>
+        <sc-if value="{{ lf7 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">The outcome you would most like is to sell the building and simplify the retirement picture.</p></sc-if>
+        <sc-if value="{{ lf8 }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">No sublease and no sale, and the listing is about to expire. You want advice you can trust on what to do next.</p></sc-if>
+        <sc-if value="{{ lfAdded }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:1.6;color:#4A4A4A;margin:18px 0 0;max-width:60ch;">{{ listenCurrent.face }}</p></sc-if>
+
+        <sc-if value="{{ lx1 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">This may be the most valuable fact you own. Two legal parcels can mean two buyers instead of one, a smaller building sold to an owner-user while the larger stays leased, or a re-divided layout that reaches tenants a single 20,000 square foot block would never attract. It can also mean none of those, if separating the space triggers fire, servicing, access, or municipal costs that outrun the gain. Nobody should assume which until a broker tests real demand for each version. Held as an option, the two-parcel structure is leverage. Rebuilt into two units before demand is proven, it burns money.</p></sc-if>
+        <sc-if value="{{ lx2 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">What is at stake is not a piece of industrial real estate. It is the income that real estate produces and the security that income buys. A building can hold its market value while its income stops, and to someone who retired on the second one, those are not the same thing. Every option in these essays is measured against that, because the goal was never to protect the walls. It was to protect what the walls pay you.</p></sc-if>
+        <sc-if value="{{ lx3 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">To the tenant, the remaining term is space they are finished with, a room they would like to set down. To you, the same four years are a contractual income stream that is still running and still yours. Same term, two completely different things. Almost every expensive mistake in a situation like this comes from quietly adopting the tenant’s view of that term instead of holding your own.</p></sc-if>
+        <sc-if value="{{ lx4 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">An above-market lease strengthens your hand if you hold firm, because you are collecting more than today’s market would pay, and it raises the price of any early exit, because whatever replaces the lease has to make up ground the tenant is trying to walk away from. The one place it complicates things is a sale with the lease in place. A buyer will not pay full value for above-market rent attached to a tenant who is visibly leaving, because they will price it as rent that drops at renewal. That points more toward testing what an owner-user would pay for the building empty than toward selling the lease as income.</p></sc-if>
+        <sc-if value="{{ lx5 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">Because the move comes from success rather than trouble, saying no can feel unkind, and that feeling is exactly where owners quietly take on a decision that was never theirs. The tenant is asking for a benefit, freedom from four years of obligation so they can put that money toward a bigger building. You are allowed to help create that benefit. You are not obligated to hand it over for free. The cleanest kind of cooperation lets the party who wants the change carry the cost the change creates.</p></sc-if>
+        <sc-if value="{{ lx6 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">That is a fair instinct and a reasonable line. It puts responsibility where it belongs. It is not yet a full strategy, because responsibility and control are not the same thing. If the tenant runs the replacement search, they will optimize for their own speed and their own cost, not for the strength of the covenant or the value of your building. You can hold them responsible for producing a solution and still keep control over whether the solution is good enough. Those two have to travel together.</p></sc-if>
+        <sc-if value="{{ lx7 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">Selling is a destination, and a reasonable one after decades of holding this. It is not yet a strategy, because a clean exit is not the fastest sale or automatically the highest-priced one. It is the sale that transfers your income intact once tax, costs, and reinvestment are counted. A large headline price can still leave you worse off than the lease you gave up, if what is left after tax cannot be put back to work at a comparable return. One of the four essays walks straight through that, so the number that ends the process fastest does not get mistaken for the one that serves you best.</p></sc-if>
+        <sc-if value="{{ lx8 }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:60ch;border-left:2px solid #C8C4BB;padding-left:18px;">The easy conclusion is that the brokers were weak, and it might be right, but it is worth slowing down before acting on it. A listing can fail because the effort was poor, or because the price, the positioning, or the two-parcel puzzle was quietly turning buyers away, or because the asset genuinely takes a long time to move in this market. Switching brokers without knowing which of those happened tends to reproduce the same result with a new logo. One of the essays is partly about diagnosing the real cause before you hire anyone.</p></sc-if>
+
+        <sc-if value="{{ listenCurrent.hasDetail }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ listenCurrent.onToggleDetail }}" style="background:none;border:none;padding:0;margin-top:16px;display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#D64A1F;text-decoration:underline;text-underline-offset:3px;" style-hover="color:#0A0A0A;">{{ listenCurrent.expandLabel }}</button>
+        </sc-if>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid #E6E3DC;flex-wrap:wrap;">
+          <button onClick="{{ listenCurrent.onAffirm }}" style="{{ listenCurrent.affirmStyle }}" style-hover="{{ listenCurrent.affirmHover }}">{{ listenCurrent.affirmLabel }}</button>
+          <button onClick="{{ listenCurrent.onNotQuite }}" style="{{ listenCurrent.notQuiteStyle }}" style-hover="{{ listenCurrent.notQuiteHover }}">{{ listenCurrent.notQuiteLabel }}</button>
+          <button onClick="{{ listenCurrent.onSkip }}" style="{{ listenCurrent.skipStyle }}" style-hover="{{ ghostHover }}">{{ listenCurrent.skipLabel }}</button>
+        </div>
+      </article>
+
+      <div style="margin-top:28px;max-width:800px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #C8C4BB;padding-top:20px;">
+        <button onClick="{{ onListenPrev }}" style="{{ listenPrevStyle }}" style-hover="{{ ghostHoverG }}">Previous</button>
+        <button onClick="{{ onListenNext }}" style="{{ listenNextStyle }}" style-hover="{{ btnDarkHover }}">{{ listenNextLabel }}</button>
+      </div>
+
+      <div style="margin-top:48px;border-top:1px solid #C8C4BB;padding-top:32px;max-width:680px;">
+        <p style="font-size:16px;line-height:1.55;color:#0A0A0A;margin:0;">What did we miss, or get wrong? Add it. It becomes part of the record.</p>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          <input value="{{ listenAddDraft }}" onChange="{{ onListenAddChange }}" placeholder="Add a point we did not capture" style="flex:1;min-width:240px;border:1px solid #0A0A0A;background:#fff;padding:12px 14px;font-size:15px;color:#0A0A0A;">
+          <button onClick="{{ onListenAdd }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:12px 20px;font-size:14px;">Add card</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= BRIDGE ================= -->
+  <sc-if value="{{ flags.bridge }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Bridge" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="border-bottom:1px solid #0A0A0A;padding-bottom:28px;max-width:64ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Bridge · the third lock</span>
+        <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.05;letter-spacing:-0.025em;margin:16px 0 0;">The question under the question.</h2>
+        <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:18px 0 0;max-width:64ch;">On its face this looks like a negotiation. What is the right number to let a good tenant out, as if the answer is a fee waiting to be found.</p>
+        <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:16px 0 0;max-width:64ch;">The real problem is not the number. It is the order. The danger here is not charging too little. It is releasing the lease before something of equal or greater value has arrived to take its place, letting go of a known income for a promise, a maybe, or an empty building.</p>
+        <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:16px 0 0;max-width:64ch;">So a useful answer does two things. It protects the income you already hold, which sits above the market and counts as leverage rather than a burden. And it keeps every possible exit, whether a sale, a sublease, an assignment, or a buyout, underneath one rule.</p>
+      </div>
+
+      <div style="margin-top:40px;border-left:3px solid #0A0A0A;padding:6px 0 6px 24px;max-width:64ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">The rule</span>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#0A0A0A;margin:12px 0 0;">Replace before release.</p>
+      </div>
+
+      <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:32px 0 0;max-width:64ch;">Help them move. Clear the lane. Coordinate the handoff. Just do not open one hand until the next has closed around what it is taking. The four essays build that rule out. What it means, why the order is the whole strategy, who you need in the room, and what a clean exit actually costs.</p>
+
+      <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:980px;">
+        <article style="border:1px solid #0A0A0A;background:#fff;padding:28px;display:flex;flex-direction:column;align-items:flex-start;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">Essay I</span>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.3;color:#0A0A0A;margin:14px 0 0;">The Baton Never Touches the Ground.</p>
+          <p style="font-size:15.5px;line-height:1.6;color:#4A4A4A;margin:12px 0 0;">The whole rule in one picture. Help the tenant move, but never let the income hit the ground between one source and the next. You will recognize the situation, because it is yours.</p>
+          <button onClick="{{ goEssay1 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;margin-top:22px;" style-hover="{{ btnDarkHover }}">Read Essay I</button>
+        </article>
+        <article style="border:1px solid #0A0A0A;background:#fff;padding:28px;display:flex;flex-direction:column;align-items:flex-start;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">Essay II</span>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.3;color:#0A0A0A;margin:14px 0 0;">A Signed Letter of Intent Is Not a Hand.</p>
+          <p style="font-size:15.5px;line-height:1.6;color:#4A4A4A;margin:12px 0 0;">The practical one. The difference between a deal that looks finished and a deal that is finished, and why the gap between them is where owners lose money. Keep this near the phone during any negotiation.</p>
+          <button onClick="{{ goEssay2 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;margin-top:22px;" style-hover="{{ btnDarkHover }}">Read Essay II</button>
+        </article>
+        <article style="border:1px solid #0A0A0A;background:#fff;padding:28px;display:flex;flex-direction:column;align-items:flex-start;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">Essay III</span>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.3;color:#0A0A0A;margin:14px 0 0;">You Don’t Need a Better Broker. You Need a Panel.</p>
+          <p style="font-size:15.5px;line-height:1.6;color:#4A4A4A;margin:12px 0 0;">Why no single advisor can see this whole problem, and why the disagreement among four of them is the thing worth paying for. This is the thinking behind the shortlist we built you.</p>
+          <button onClick="{{ goEssay3 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;margin-top:22px;" style-hover="{{ btnDarkHover }}">Read Essay III</button>
+        </article>
+        <article style="border:1px solid #0A0A0A;background:#fff;padding:28px;display:flex;flex-direction:column;align-items:flex-start;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;">Essay IV</span>
+          <p style="font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.3;color:#0A0A0A;margin:14px 0 0;">A High Sale Price Can Be a Bad Retirement.</p>
+          <p style="font-size:15.5px;line-height:1.6;color:#4A4A4A;margin:12px 0 0;">The one that questions your own preference. Why selling is a destination rather than a strategy, and how to tell, before you commit, whether the road in front of you leads where you want to go.</p>
+          <button onClick="{{ goEssay4 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;margin-top:22px;" style-hover="{{ btnDarkHover }}">Read Essay IV</button>
+        </article>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= ESSAY I ================= -->
+  <sc-if value="{{ flags.essay1 }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Essay I" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="max-width:880px;">
+        <span data-print="hide" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Essay I · the fourth lock</span>
+        <h1 style="font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin:20px 0 0;max-width:22ch;text-wrap:balance;">The Baton Never Touches the Ground</h1>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:#0A0A0A;margin:20px 0 0;max-width:58ch;">How to help a growing tenant move without financing the move with your own retirement.</p>
+        <p data-print="hide" style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:58ch;">The whole rule in one picture. Help the tenant move, but never let the income hit the ground between one source and the next. You will recognize the situation, because it is yours.</p>
+        <div data-print="hide" style="margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:60ch;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862;">Contents</span>
+          <a href="#e1s1" data-target="e1s1" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">What the tenant sees, and what you have to see</a>
+          <a href="#e1s2" data-target="e1s2" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Replace before release</a>
+          <a href="#e1s3" data-target="e1s3" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Sequence is the strategy</a>
+          <a href="#e1s4" data-target="e1s4" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Warm toward people, firm on the sequence</a>
+        </div>
+        <div data-print="hide" style="margin-top:24px;border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;max-width:60ch;">
+          <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:0;">These four essays were written from your situation, so parts of them will sit close. Flag those passages. Flags go on the record and become the agenda if we ever talk.</p>
+          <button onClick="{{ onFlagMode }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:6px 13px;font-size:12px;margin-top:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;" style-hover="background:rgba(10,10,10,0.04);">{{ flagModeLabel }}</button>
+        </div>
+
+        <div data-flagmode="{{ fm }}" style="border-top:1px solid #0A0A0A;margin-top:28px;">
+          <div class="psg" data-passage="e1p1"><div class="pc"><p class="pb">Walk into an empty industrial building and the first thing you notice is the sound.</p><p class="pb">The machines are gone. The air lines are quiet. Footsteps carry farther than they should, and the lights hum over a concrete floor that used to absorb the rhythm of production. From the street the property still looks valuable. Loading doors, power, yard, square footage. On paper it may even be worth more than it was a year ago.</p></div><button class="flg" data-flag="e1p1" data-flagged="{{ ef.e1p1 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p2"><div class="pc"><p class="pb">But you don’t retire on square footage. You retire on the cheque that arrives every month.</p></div><button class="flg" data-flag="e1p2" data-flagged="{{ ef.e1p2 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p3"><div class="pc"><p class="pb">That distinction is easy to lose, because it usually arrives wrapped in a reasonable story. A tenant has grown. The current space is too small. The move isn’t a whim, and it may be essential to the company’s future. Everyone can see the logic. Then comes the request. Let us out of the lease early.</p></div><button class="flg" data-flag="e1p3" data-flagged="{{ ef.e1p3 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p4"><div class="pc"><p class="pb">This is where decent people make expensive mistakes.</p><p class="pb">You want to be fair. You understand the business, and you may have built it yourself once. You know what it is to outgrow a building and chase an opportunity that won’t wait. You don’t want to stand between a good company and its next chapter.</p></div><button class="flg" data-flag="e1p4" data-flagged="{{ ef.e1p4 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p5"><div class="pc"><p class="pb">But this building isn’t a line in a diversified portfolio. It’s the residue of decades of work, converted into income. The tenant’s move may be right for the tenant. That does not make its cost yours to absorb.</p></div><button class="flg" data-flag="e1p5" data-flagged="{{ ef.e1p5 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e1s1">What the tenant sees, and what you have to see</h2>
+          <div class="psg" data-passage="e1p6"><div class="pc"><p class="pb">Here is the whole problem in two sentences.</p><p class="pb">The tenant looks at the remaining term and sees unused space, a room it’s done with, a burden it would like to set down. You have to look at the same term and see something else entirely, a contractual income stream, still running, still yours.</p></div><button class="flg" data-flag="e1p6" data-flagged="{{ ef.e1p6 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p7"><div class="pc"><p class="pb">Same four years. Two completely different objects.</p></div><button class="flg" data-flag="e1p7" data-flagged="{{ ef.e1p7 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p8"><div class="pc"><p class="pb">Once you hold that distinction steady, the situation stops looking like a favor you’re being asked to grant and starts looking like what it is, a proposal to hand back something with value before anything of equal value has arrived to replace it. The tenant is describing occupancy. You are being asked about your retirement.</p></div><button class="flg" data-flag="e1p8" data-flagged="{{ ef.e1p8 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p9"><div class="pc"><p class="pb">The lease is the thing doing that work. It looks like paperwork, all dates and rent schedules and clauses about assignment and default, but economically it is active every day. It converts a building into income. It tells a buyer what cash will arrive and for how long. It decides whether the tenant can transfer its obligations, whether you can refuse the party it proposes, whether the original tenant stays on the hook after it leaves. An early release is not permission to move. It is the surrender of that entire bundle at once.</p></div><button class="flg" data-flag="e1p9" data-flagged="{{ ef.e1p9 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e1s2">Replace before release</h2>
+          <div class="psg" data-passage="e1p10"><div class="pc"><p class="pb">So the governing rule is short enough to write on a card.</p><p class="pq">No release until the value is replaced.</p></div><button class="flg" data-flag="e1p10" data-flagged="{{ ef.e1p10 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p11"><div class="pc"><p class="pb">Think of a relay. The lease is the baton, and the tenant is carrying it now. Somewhere ahead, another hand may be waiting. An investor buying the building with the lease in place. An owner-occupier buying it to use. A qualified replacement tenant. A settlement large enough to cover the cost of the gap. You can clear the lane. You can coach the exchange. You can help the next runner into position.</p><p class="pb">What you cannot do is let the first runner drop the baton and hope someone picks it up.</p></div><button class="flg" data-flag="e1p11" data-flagged="{{ ef.e1p11 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p12"><div class="pc"><p class="pb">The form is allowed to change. That’s the part worth sitting with, because it’s what keeps this from being mere stubbornness. What must be protected isn’t the tenant’s name on the door or the exact document signed last year. It’s your risk-adjusted economic position. That value can reappear as a sale price, a new covenant, a cheque. Every one of those can be a legitimate handoff. A high enough termination payment can be a legitimate handoff. What can’t be legitimate is an empty hand where the baton used to be.</p></div><button class="flg" data-flag="e1p12" data-flagged="{{ ef.e1p12 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p13"><div class="pc"><p class="pb">That reframing quietly dissolves the false choice the whole situation seems to force on you, the choice between being kind and being protected. You are not choosing between generosity and self-interest. You are choosing between a clean handoff and a dropped one. You can be entirely generous with the lane while refusing to drop the baton.</p></div><button class="flg" data-flag="e1p13" data-flagged="{{ ef.e1p13 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e1s3">Sequence is the strategy</h2>
+          <div class="psg" data-passage="e1p14"><div class="pc"><p class="pb">Most bad versions of this deal don’t look bad in summary. They look promising.</p><p class="pb">A buyer has signed a letter of intent. A replacement tenant is interested. Financing is expected. The tenant has promised a termination fee. A closing date gets discussed. Everyone is optimistic, and somewhere in that optimism, the tenant gets released early. Then the financing falls through, or the permits don’t come, or the payment arrives late, or never. The building sits empty. The mistake was rarely the option. It was the order.</p></div><button class="flg" data-flag="e1p14" data-flagged="{{ ef.e1p14 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p15"><div class="pc"><p class="pb">A safe handoff runs in stages that don’t move until the one before them is real. The lease stays in force. A replacement is identified. The economics get checked. Documents become binding. Funds or security are confirmed. It closes. Then the release takes effect, not before.</p></div><button class="flg" data-flag="e1p15" data-flagged="{{ ef.e1p15 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p16"><div class="pc"><p class="pb">At every step there is only one question worth asking, and it’s the same question each time.</p><p class="pq">Who is holding the baton right now?</p></div><button class="flg" data-flag="e1p16" data-flagged="{{ ef.e1p16 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p17"><div class="pc"><p class="pb">A signed letter of intent is not a hand. A verbal promise is not a hand. A buyer still subject to financing is a hand that hasn’t closed yet. A termination fee due ninety days after the tenant is gone is a hand reaching for a baton you’ve already let go of. The receiving hand has to be real. Committed, funded, and timed to close at the same moment yours opens. Anything short of that, and you are the one still holding it, whether you meant to be or not.</p></div><button class="flg" data-flag="e1p17" data-flagged="{{ ef.e1p17 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e1s4">Warm toward people, firm on the sequence</h2>
+          <div class="psg" data-passage="e1p18"><div class="pc"><p class="pb">The hardest part of this may not be legal or financial. It’s that the tenant will bring urgency, and urgency has a way of dressing itself up as inevitability. The new space is available only briefly. The broker fears losing momentum. The buyer wants flexibility. Everyone has a reason you should decide now.</p></div><button class="flg" data-flag="e1p18" data-flagged="{{ ef.e1p18 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p19"><div class="pc"><p class="pb">You don’t need a hard posture to hold the line. You need a clear one. Warm toward the people, curious about the options, demanding about the economics, disciplined about the order. That posture fits in a single sentence you can say without any edge in your voice at all.</p><p class="pq">We’re glad the business is growing, and we’ll help with a credible transition. The lease stays in force until an acceptable replacement of our economics is binding and funded.</p><p class="pb">There’s no hostility in that. There’s also no gap in it.</p></div><button class="flg" data-flag="e1p19" data-flagged="{{ ef.e1p19 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p20"><div class="pc"><p class="pb">It may help to keep something with weight near the lease file. An old shop tool, a building key, a length of dowel. Something solid in the hand. When a proposal lands, you don’t have to argue with yourself about whether it feels fair. You can ask the better question, the one that cuts straight through. Who’s holding the baton when this closes? If the answer is unclear, the proposal isn’t finished. If the answer is still you, the risk hasn’t moved. If the answer is a capable buyer, a qualified tenant, or cash already secured, then it’s ready.</p></div><button class="flg" data-flag="e1p20" data-flagged="{{ ef.e1p20 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e1p21"><div class="pc"><p class="pb">The tenant may move. The building may sell. The monthly cheque may become a portfolio. The entire shape of the thing may change, and none of that is the danger. The danger is the half-second in between, when one hand has opened and the next hasn’t closed.</p><p class="pb">So don’t let it open early.</p><p class="pb">The baton never touches the ground.</p></div><button class="flg" data-flag="e1p21" data-flagged="{{ ef.e1p21 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+        </div>
+
+        <div data-print="hide" style="margin-top:56px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;justify-content:flex-end;">
+          <button onClick="{{ goEssay2 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:14px 24px;font-size:15px;font-weight:500;" style-hover="{{ btnDarkHover }}">Continue to Essay II</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= ESSAY II ================= -->
+  <sc-if value="{{ flags.essay2 }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Essay II" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="max-width:880px;">
+        <span data-print="hide" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Essay II · the fifth lock</span>
+        <h1 style="font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin:20px 0 0;max-width:22ch;text-wrap:balance;">A Signed Letter of Intent Is Not a Hand</h1>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:#0A0A0A;margin:20px 0 0;max-width:58ch;">The difference between a deal that’s promising and a deal that’s done, and why the gap between them is where owners get hurt.</p>
+        <p data-print="hide" style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:58ch;">The practical one. Keep this near the phone during any negotiation.</p>
+        <div data-print="hide" style="margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:60ch;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862;">Contents</span>
+          <a href="#e2s1" data-target="e2s1" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Promising and secured are different words</a>
+          <a href="#e2s2" data-target="e2s2" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The staged handoff</a>
+          <a href="#e2s3" data-target="e2s3" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Who’s holding the baton right now?</a>
+          <a href="#e2s4" data-target="e2s4" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The receiving hand has to be real</a>
+        </div>
+        <div data-print="hide" style="margin-top:24px;border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;max-width:60ch;">
+          <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:0;">These four essays were written from your situation, so parts of them will sit close. Flag those passages. Flags go on the record and become the agenda if we ever talk.</p>
+          <button onClick="{{ onFlagMode }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:6px 13px;font-size:12px;margin-top:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;" style-hover="background:rgba(10,10,10,0.04);">{{ flagModeLabel }}</button>
+        </div>
+
+        <div data-flagmode="{{ fm }}" style="border-top:1px solid #0A0A0A;margin-top:28px;">
+          <div class="psg" data-passage="e2p1"><div class="pc"><p class="pb">Read the summary of almost any deal that later fell apart, and it reads like a deal that was working.</p><p class="pb">A buyer had signed a letter of intent. Financing was <em>expected.</em> A replacement tenant was <em>interested.</em> The departing tenant had <em>promised</em> a termination payment. A closing date had been <em>discussed.</em> Everyone in the summary is optimistic, and everyone has reason to be. Nothing in it looks like the wreck it became.</p></div><button class="flg" data-flag="e2p1" data-flagged="{{ ef.e2p1 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p2"><div class="pc"><p class="pb">That’s the danger of summaries. They record intentions as if they were facts. And somewhere inside all that optimism, an owner does the one thing that can’t be undone. They let the tenant go before the replacement was real. Then the financing falls through, or the permits don’t arrive, or the promised payment comes late, or never, and the building goes quiet. The loss almost never traces back to a bad choice of option. It traces back to the order the choice was executed in.</p></div><button class="flg" data-flag="e2p2" data-flagged="{{ ef.e2p2 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p3"><div class="pc"><p class="pq">Sequence is the strategy. Everything else is detail.</p></div><button class="flg" data-flag="e2p3" data-flagged="{{ ef.e2p3 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e2s1">Promising and secured are different words</h2>
+          <div class="psg" data-passage="e2p4"><div class="pc"><p class="pb">The whole discipline rests on one distinction, and it’s worth being merciless about it, because the language people use is designed to blur it.</p></div><button class="flg" data-flag="e2p4" data-flagged="{{ ef.e2p4 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p5"><div class="pc"><p class="pb"><em>Promising</em> is a description of the future. <em>Secured</em> is a description of the present. A promising deal is one that will be good if a list of other things happen. A secured deal is one where those things have already happened, in writing, with the money where you can see it. Almost every dangerous moment in a transaction is a moment where someone treats the first as if it were the second, usually not out of dishonesty, but out of momentum. Everyone wants it to be done, so everyone starts speaking as if it were.</p></div><button class="flg" data-flag="e2p5" data-flagged="{{ ef.e2p5 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p6"><div class="pc"><p class="pb">Your job, and it is nearly your whole job in the risky stretch, is to keep asking which word actually applies. Is this financing secured, or promised? Is this surrender binding, or discussed? Is this payment in hand, or on its way? The tenant will not draw that line for you. The broker, eager to close, will not always draw it either. You have to be the one holding it steady.</p></div><button class="flg" data-flag="e2p6" data-flagged="{{ ef.e2p6 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e2s2">The staged handoff</h2>
+          <div class="psg" data-passage="e2p7"><div class="pc"><p class="pb">Think of the transition not as a single event but as a sequence of gates, where no gate opens until the one before it is genuinely shut.</p></div><button class="flg" data-flag="e2p7" data-flagged="{{ ef.e2p7 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p8"><div class="pc"><p class="pb">The lease stays in force. A replacement pathway gets identified, whether a buyer, a new tenant, an assignee, or a settlement. The economics get checked against what you’re actually giving up, not against what the other side hopes to pay. The documents become binding, not drafted, not agreed in principle, binding. The funds or the security get confirmed, where you can verify them. It closes. And only then, at the far end of all of that, does the release take effect.</p></div><button class="flg" data-flag="e2p8" data-flagged="{{ ef.e2p8 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p9"><div class="pc"><p class="pb">That order is not bureaucracy. Each gate exists to catch a specific way this goes wrong. The binding gate catches the handshake that evaporates. The funded gate catches the buyer who runs out of money between agreeing and closing. The closed-before-released gate catches the worst one, the empty building, by making sure your obligation to the departing tenant doesn’t end until someone else’s obligation to you has begun.</p></div><button class="flg" data-flag="e2p9" data-flagged="{{ ef.e2p9 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p10"><div class="pc"><p class="pb">Skip a gate to save time and you haven’t saved time. You’ve just moved the risk onto yourself and agreed not to look at it.</p></div><button class="flg" data-flag="e2p10" data-flagged="{{ ef.e2p10 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e2s3">Who’s holding the baton right now?</h2>
+          <div class="psg" data-passage="e2p11"><div class="pc"><p class="pb">There’s a single question that collapses all of this into something you can ask at any moment, about any proposal, without a lawyer in the room.</p><p class="pq">Who’s holding the baton right now?</p><p class="pb">Run the hard cases through it and watch how fast it sorts them.</p></div><button class="flg" data-flag="e2p11" data-flagged="{{ ef.e2p11 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p12"><div class="pc"><p class="pb">The buyer has signed, but the financing is conditional. Who’s holding the baton? Still you. A signature over contingent money is a hand hovering near the baton, not a hand closed around it.</p></div><button class="flg" data-flag="e2p12" data-flagged="{{ ef.e2p12 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p13"><div class="pc"><p class="pb">The new tenant has signed a lease, but it’s contingent on permits they don’t have yet. Who’s holding the baton? Still you, until those permits land. A lease that can evaporate at a municipal counter is a promise wearing the costume of a commitment.</p></div><button class="flg" data-flag="e2p13" data-flagged="{{ ef.e2p13 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p14"><div class="pc"><p class="pb">The termination fee is generous, but it’s due ninety days after the tenant vacates. Who’s holding the baton? You let go of it the day they leave, and you’re reaching into an empty ninety days hoping the payment shows up to fill your hand. That’s not a handoff. That’s a drop with a note attached.</p></div><button class="flg" data-flag="e2p14" data-flagged="{{ ef.e2p14 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p15"><div class="pc"><p class="pb">The owner-user wants vacant possession delivered before they waive their financing condition. Who’s holding the baton? They’re asking you to open your hand and trust that theirs will close later. It’s a polite request to drop the baton first.</p></div><button class="flg" data-flag="e2p15" data-flagged="{{ ef.e2p15 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p16"><div class="pc"><p class="pb">In every one of these, the proposal looks finished. The summary would read well. And the honest answer to the question is the same. The baton hasn’t been received yet, so it can’t be released yet. Not out of suspicion. Out of arithmetic.</p></div><button class="flg" data-flag="e2p16" data-flagged="{{ ef.e2p16 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e2s4">The receiving hand has to be real</h2>
+          <div class="psg" data-passage="e2p17"><div class="pc"><p class="pb">A hand that can actually take the baton has three properties, and all three have to be present at once.</p><p class="pb">It has to be committed, bound in writing, not agreed in spirit. It has to be funded, the money or the security existing and verifiable, not projected. And it has to be timed, synchronized to close at the same moment yours opens, so there is no interval, however brief, when the baton belongs to no one.</p></div><button class="flg" data-flag="e2p17" data-flagged="{{ ef.e2p17 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p18"><div class="pc"><p class="pb">Miss any one of those and you’re not looking at a receiving hand. You’re looking at a hope with good posture.</p></div><button class="flg" data-flag="e2p18" data-flagged="{{ ef.e2p18 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p19"><div class="pc"><p class="pb">None of this requires you to be difficult. It doesn’t even require you to say no to anything. It requires you to keep one question live through every meeting, every letter, every burst of momentum that wants you to decide now. Who’s holding the baton right now, and is the hand reaching for it actually able to close?</p></div><button class="flg" data-flag="e2p19" data-flagged="{{ ef.e2p19 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p20"><div class="pc"><p class="pb">If the answer is clear and the hand is real, move. Move quickly, even. A real deal deserves speed.</p><p class="pb">But if the answer is unclear, the proposal isn’t finished, no matter how finished it sounds. And if the answer is still you, then whatever you’re being asked to sign, the risk hasn’t gone anywhere. It’s still sitting exactly where it started.</p></div><button class="flg" data-flag="e2p20" data-flagged="{{ ef.e2p20 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e2p21"><div class="pc"><p class="pb">The deal that looks done and the deal that is done use all the same words.</p><p class="pb">Only one of them has closed the hand.</p></div><button class="flg" data-flag="e2p21" data-flagged="{{ ef.e2p21 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+        </div>
+
+        <div data-print="hide" style="margin-top:56px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;justify-content:flex-end;">
+          <button onClick="{{ goEssay3 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:14px 24px;font-size:15px;font-weight:500;" style-hover="{{ btnDarkHover }}">Continue to Essay III</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= ESSAY III ================= -->
+  <sc-if value="{{ flags.essay3 }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Essay III" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="max-width:880px;">
+        <span data-print="hide" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Essay III · the sixth lock</span>
+        <h1 style="font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin:20px 0 0;max-width:22ch;text-wrap:balance;">You Don’t Need a Better Broker. You Need a Panel.</h1>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:#0A0A0A;margin:20px 0 0;max-width:58ch;">Why the hardest asset decisions survive four different people looking at the same building.</p>
+        <p data-print="hide" style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:58ch;">Why no single advisor can see this whole problem, and why the disagreement among four of them is the thing worth paying for. This is the thinking behind the shortlist we built you.</p>
+        <div data-print="hide" style="margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:60ch;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862;">Contents</span>
+          <a href="#e3s1" data-target="e3s1" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The same building, four times over</a>
+          <a href="#e3s2" data-target="e3s2" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Being right is not the same as being enough</a>
+          <a href="#e3s3" data-target="e3s3" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The question that separates an advisor from a salesperson</a>
+        </div>
+        <div data-print="hide" style="margin-top:24px;border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;max-width:60ch;">
+          <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:0;">These four essays were written from your situation, so parts of them will sit close. Flag those passages. Flags go on the record and become the agenda if we ever talk.</p>
+          <button onClick="{{ onFlagMode }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:6px 13px;font-size:12px;margin-top:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;" style-hover="background:rgba(10,10,10,0.04);">{{ flagModeLabel }}</button>
+        </div>
+
+        <div data-flagmode="{{ fm }}" style="border-top:1px solid #0A0A0A;margin-top:28px;">
+          <div class="psg" data-passage="e3p1"><div class="pc"><p class="pb">When a listing expires without a sale, there is a ready-made explanation waiting. The broker was weak.</p></div><button class="flg" data-flag="e3p1" data-flagged="{{ ef.e3p1 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p2"><div class="pc"><p class="pb">It’s a comfortable story, which is the first reason to distrust it. It requires nothing of the owner. It puts the failure safely outside the room. It lets you fix the problem by changing a logo on a brochure. And sometimes it’s even true. Some brokers are weak, and some mandates are lazy. But a listing that produced no sale and no replacement can fail for reasons that have nothing to do with the broker’s effort, and if you reach for the comfortable story you will hire a new person to run the same doomed play.</p></div><button class="flg" data-flag="e3p2" data-flagged="{{ ef.e3p2 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p3"><div class="pc"><p class="pb">Because the real question was never how hard did they work. It was which version of this building did they try to sell, and whether anyone in the process could see all the versions at once.</p></div><button class="flg" data-flag="e3p3" data-flagged="{{ ef.e3p3 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e3s1">The same building, four times over</h2>
+          <div class="psg" data-passage="e3p4"><div class="pc"><p class="pb">Bring four experienced people into an empty industrial property and ask each what they see. You will get four different buildings.</p></div><button class="flg" data-flag="e3p4" data-flagged="{{ ef.e3p4 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p5"><div class="pc"><p class="pb">The leasing broker sees users. Clear height, loading, power, the yard, the office ratio, how much specialized build-out is baked into the space. The broker’s instinct is to ask who could occupy this, how long it would take to find them, and what it would cost in incentives to land them. A twenty-thousand-foot requirement is a different animal than two smaller ones, and the broker knows which is easier to place this quarter.</p></div><button class="flg" data-flag="e3p5" data-flagged="{{ ef.e3p5 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p6"><div class="pc"><p class="pb">The commercial lawyer sees obligations. Not the walls, the promises. What has the tenant committed to, and until when? What can the landlord consent to, and on what terms? What survives an assignment, and does the original tenant stay liable after it leaves? What happens on default, what restoration is owed, and how does a friendly email turn into an accidental waiver of a right you meant to keep? The lawyer sees the building as a web of who-owes-what.</p></div><button class="flg" data-flag="e3p6" data-flagged="{{ ef.e3p6 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p7"><div class="pc"><p class="pb">The investment-sales broker sees buyer pools. This person isn’t thinking about occupancy at all. They’re thinking about who buys. Will an investor pay more for the income the lease throws off, or will an owner-occupier pay more for the right to use the real estate themselves? The remaining term matters here, the tenant’s credit matters, the cap rate matters, and vacant possession changes the price in a direction that isn’t always obvious.</p></div><button class="flg" data-flag="e3p7" data-flagged="{{ ef.e3p7 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p8"><div class="pc"><p class="pb">The wealth advisor sees a retirement balance sheet. This one asks the question nobody else in the room is paid to ask. What happens after the cheque arrives? How much survives tax and transaction costs? What income can the remainder actually produce, and will it hold up against inflation for twenty years? Is liquidity worth more to this owner than continuity? Is the property meant to be spent, or passed on?</p></div><button class="flg" data-flag="e3p8" data-flagged="{{ ef.e3p8 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p9"><div class="pc"><p class="pb">Each of them is competent. Each of them is looking at the same concrete and steel. And each of them is, on their own, incomplete.</p></div><button class="flg" data-flag="e3p9" data-flagged="{{ ef.e3p9 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e3s2">Being right is not the same as being enough</h2>
+          <div class="psg" data-passage="e3p10"><div class="pc"><p class="pb">Here is the trap, and it’s subtle. None of these four is wrong. That’s precisely what makes a single-perspective decision dangerous.</p></div><button class="flg" data-flag="e3p10" data-flagged="{{ ef.e3p10 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p11"><div class="pc"><p class="pb">The leasing broker may push you toward aggressive marketing and real money spent on lease-up, and be right about the demand while being blind to the tax bill waiting at the other end. The lawyer may urge caution and airtight sequencing, and be right about the risk while quietly talking you out of a deal that was worth its risk. The sales broker may hand you a clean owner-user story, and be right that it prices highest while underweighting how long the income sits idle in the gap. The wealth advisor may conclude that keeping a strong lease beats selling into an uncertain reinvestment market, and be right about your longevity risk while missing that this asset has become a genuine burden you’re ready to be free of.</p></div><button class="flg" data-flag="e3p11" data-flagged="{{ ef.e3p11 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p12"><div class="pc"><p class="pq">A decision that looks obvious through one lens has simply not been looked at through the other three yet.</p></div><button class="flg" data-flag="e3p12" data-flagged="{{ ef.e3p12 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p13"><div class="pc"><p class="pb">So the disagreement among them is not a problem to be resolved by picking a favorite. The disagreement is the information. When the leasing broker and the sales broker pull in opposite directions, that tension is telling you something true about the asset. When the lawyer and the wealth advisor both flinch at the same clause, pay attention. The conclusion you can actually trust is the one still standing after all four have had their turn, not the loudest voice, not the one who called first, and not the one whose answer you were already hoping to hear.</p></div><button class="flg" data-flag="e3p13" data-flagged="{{ ef.e3p13 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p14"><div class="pc"><p class="pb">That’s what a panel is. Not four bills instead of one. Four independent maps of the same terrain, and a decision that has to survive being plotted on every one of them.</p></div><button class="flg" data-flag="e3p14" data-flagged="{{ ef.e3p14 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e3s3">The question that separates an advisor from a salesperson</h2>
+          <div class="psg" data-passage="e3p15"><div class="pc"><p class="pb">You don’t need to assemble a formal committee to get this. You need to stop letting any single perspective run the whole decision, and you need to know what a real advisor sounds like when you interview one.</p></div><button class="flg" data-flag="e3p15" data-flagged="{{ ef.e3p15 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p16"><div class="pc"><p class="pb">The tell is in the first question they answer well. A salesperson wants to tell you what the building is worth, a number, delivered with confidence, early. It feels reassuring and it commits to nothing. A real advisor wants to tell you how they’ll find out what it’s worth, and to whom, and what it would cost you in leverage to run that search.</p></div><button class="flg" data-flag="e3p16" data-flagged="{{ ef.e3p16 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p17"><div class="pc"><p class="pb">So when you’re deciding who to trust with a decision this large, don’t lead by asking for a price. Ask this.</p><p class="pq">How will you discover which version of this property the market actually values most, while keeping our leverage intact the entire time?</p></div><button class="flg" data-flag="e3p17" data-flagged="{{ ef.e3p17 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p18"><div class="pc"><p class="pb">Watch what happens. A weak answer treats those as two separate concerns, or worse, treats the second half as an afterthought. A strong answer knows they’re the same problem, that every way of testing the market either protects your position or quietly erodes it, and that a good process is designed to learn the answer without giving anything away to learn it.</p></div><button class="flg" data-flag="e3p18" data-flagged="{{ ef.e3p18 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e3p19"><div class="pc"><p class="pb">The building you’re selling is not one building. It’s four, at least, depending on who’s looking. The mistake isn’t hiring the wrong broker.</p><p class="pb">It’s letting one pair of eyes decide what everyone else gets to see.</p></div><button class="flg" data-flag="e3p19" data-flagged="{{ ef.e3p19 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+        </div>
+
+        <div data-print="hide" style="margin-top:56px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;justify-content:flex-end;">
+          <button onClick="{{ goEssay4 }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:14px 24px;font-size:15px;font-weight:500;" style-hover="{{ btnDarkHover }}">Continue to Essay IV</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= ESSAY IV ================= -->
+  <sc-if value="{{ flags.essay4 }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Essay IV" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="max-width:880px;">
+        <span data-print="hide" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Essay IV · the seventh lock</span>
+        <h1 style="font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin:20px 0 0;max-width:22ch;text-wrap:balance;">A High Sale Price Can Be a Bad Retirement</h1>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:#0A0A0A;margin:20px 0 0;max-width:58ch;">Why “sell” is a destination, not a strategy, and how to tell the difference before you commit.</p>
+        <p data-print="hide" style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:18px 0 0;max-width:58ch;">The one that questions your own preference. How to tell, before you commit, whether the road in front of you leads where you want to go.</p>
+        <div data-print="hide" style="margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:60ch;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862;">Contents</span>
+          <a href="#e4s1" data-target="e4s1" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The number is not the outcome</a>
+          <a href="#e4s2" data-target="e4s2" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">The advisor who asks the uncomfortable question</a>
+          <a href="#e4s3" data-target="e4s3" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">What the rule was always protecting</a>
+          <a href="#e4s4" data-target="e4s4" onClick="{{ onTocJump }}" class="toc" style-hover="text-decoration-thickness:2px;">Naming the clean exit honestly</a>
+        </div>
+        <div data-print="hide" style="margin-top:24px;border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;max-width:60ch;">
+          <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:0;">These four essays were written from your situation, so parts of them will sit close. Flag those passages. Flags go on the record and become the agenda if we ever talk.</p>
+          <button onClick="{{ onFlagMode }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:6px 13px;font-size:12px;margin-top:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;" style-hover="background:rgba(10,10,10,0.04);">{{ flagModeLabel }}</button>
+        </div>
+
+        <div data-flagmode="{{ fm }}" style="border-top:1px solid #0A0A0A;margin-top:28px;">
+          <div class="psg" data-passage="e4p1"><div class="pc"><p class="pb">There is a moment, after decades of owning something, when the word <em>sell</em> arrives like relief.</p><p class="pb">You’ve operated the business, or you built it and let it go. You’ve kept the building through tenants and vacancies and roof repairs and tax reassessments. And at some point the asset that once represented ambition starts to feel like a second job you didn’t apply for, a thing that phones you, that worries you, that concentrates too much of your net worth in one set of walls. So when a growing tenant forces the question, part of you hears an answer in it. Sell. Be done. Take the number and rest.</p></div><button class="flg" data-flag="e4p1" data-flagged="{{ ef.e4p1 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p2"><div class="pc"><p class="pb">That impulse is worth honoring. It’s usually pointing at something real about where you are in your life. But it’s worth being careful with, too, because <em>sell</em> is not a strategy. It’s a destination. And a destination tells you nothing about whether the road you’re about to take actually gets you there.</p></div><button class="flg" data-flag="e4p2" data-flagged="{{ ef.e4p2 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e4s1">The number is not the outcome</h2>
+          <div class="psg" data-passage="e4p3"><div class="pc"><p class="pb">The seduction of a sale is that it produces a single large number, and single large numbers feel like conclusions. But the number on the offer is not the number you keep, and the number you keep is not the same as the life it buys.</p></div><button class="flg" data-flag="e4p3" data-flagged="{{ ef.e4p3 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p4"><div class="pc"><p class="pb">Between the headline price and your actual retirement sit several deductions that the headline never mentions. Tax takes its share, and on a property held and depreciated for a long time, that share can be larger and stranger than owners expect, some of it treated more harshly than a simple gain. Transaction costs take another slice. And then the part that almost nobody models. Whatever survives all of that has to be put somewhere, and that somewhere has to produce income, and the income it produces has to hold up for as long as you do.</p></div><button class="flg" data-flag="e4p4" data-flagged="{{ ef.e4p4 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p5"><div class="pc"><p class="pb">That last step is where a high price can quietly become a poor outcome. You gave up a lease, a known cheque, arriving on a known day, from a known payer, in exchange for a lump sum that now has to be redeployed into a market you don’t control, at yields that may or may not match what you walked away from. If the redeployed capital earns less than the lease did, after tax and after risk, then the impressive number on the sale bought you a worse retirement than the boring cheque you already had.</p></div><button class="flg" data-flag="e4p5" data-flagged="{{ ef.e4p5 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p6"><div class="pc"><p class="pb">The comparison that matters is never gross price against gross price. It’s after-everything against after-everything. After tax, after costs, after the reinvestment actually happens, after the risk of it not going to plan. Held to that standard, a lower number can win. Sometimes a lower number wins easily.</p></div><button class="flg" data-flag="e4p6" data-flagged="{{ ef.e4p6 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e4s2">The advisor who asks the uncomfortable question</h2>
+          <div class="psg" data-passage="e4p7"><div class="pc"><p class="pb">Most of the people around a deal like this are, by role, focused on the transaction. The brokers want to find the buyer and close the price. The lawyer wants the documents clean and the sequence safe. All of that is necessary, and none of it is aimed at the question you actually have to live inside afterward.</p></div><button class="flg" data-flag="e4p7" data-flagged="{{ ef.e4p7 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p8"><div class="pc"><p class="pb">There’s one perspective in the room whose entire job is what happens after the cheque clears, and it’s the one owners most often skip because its questions are uncomfortable.</p></div><button class="flg" data-flag="e4p8" data-flagged="{{ ef.e4p8 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p9"><div class="pc"><p class="pb">How much of this survives to become income? What does that income look like against inflation, ten and twenty years out? Is liquidity worth more to you right now than continuity, the freedom of a pool of cash against the certainty of a monthly stream? If you and your spouse are honest, do you even want the same thing here, one of you drawn to the lump sum and the freedom, the other to the predictability that lets you sleep? And is this building meant to be spent in your lifetime, or passed on, because that single question changes the entire tax and structuring picture beneath the sale?</p></div><button class="flg" data-flag="e4p9" data-flagged="{{ ef.e4p9 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p10"><div class="pc"><p class="pb">These aren’t reasons not to sell. Plenty of the time the honest answers point straight at a sale, and you should take it without flinching. They’re the questions that tell you which exit you’re actually choosing, and whether the version in front of you is the one that serves the life, or just the one that ends the process fastest.</p></div><button class="flg" data-flag="e4p10" data-flagged="{{ ef.e4p10 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e4s3">What the rule was always protecting</h2>
+          <div class="psg" data-passage="e4p11"><div class="pc"><p class="pb">If you’ve followed the thread of these pieces, you know the discipline by now. Replace before release, the baton that never touches the ground, the refusal to open one hand until the next has closed. It’s easy to read all of that as being about protecting a number, about not getting shortchanged, about making the tenant pay full freight.</p><p class="pb">It was never only that.</p></div><button class="flg" data-flag="e4p11" data-flagged="{{ ef.e4p11 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p12"><div class="pc"><p class="pb">The number is not the point. The number is a stand-in for the thing the number is for, the security that lets you stop working, the income that doesn’t depend on your continued attention, the freedom from having to be sharp about real estate in your eighties. Replace before release protects that. It says don’t trade a source of that security for a promise of it, and don’t trade it for a larger version of it that turns out, after tax and reinvestment and time, to be a smaller one. Protect not the lease, and not even the money, but the purpose underneath both.</p></div><button class="flg" data-flag="e4p12" data-flagged="{{ ef.e4p12 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p13"><div class="pc"><p class="pb">Which reframes what a clean exit even means. A clean exit is not the fastest one, and it’s not automatically the highest-priced one. It’s the one that transfers the purpose intact.</p></div><button class="flg" data-flag="e4p13" data-flagged="{{ ef.e4p13 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+
+          <h2 class="eh2" id="e4s4">Naming the clean exit honestly</h2>
+          <div class="psg" data-passage="e4p14"><div class="pc"><p class="pb">So what does that actually look like, at the end of all the analysis?</p><p class="pb">Sometimes the clean exit is a sale with the lease in place. An investor buys the income, you hand over a stream that keeps running for someone else, and you walk with a number you can redeploy on your own terms. Sometimes it’s an owner-occupier sale with a surrender timed to close at the same instant, so the building goes vacant into the buyer’s hands and never into yours. Sometimes it’s replacing the tenant first and selling a stabilized asset later, in that order, because the order is what protects the price.</p></div><button class="flg" data-flag="e4p14" data-flagged="{{ ef.e4p14 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p15"><div class="pc"><p class="pb">And sometimes, this is the answer owners least expect to hear from anyone advising them, the clean exit is not selling yet. Sometimes nothing on offer clears the floor of what you’d be giving up, and the disciplined move is to keep the lease, keep the cheque, and let the impatient party be someone other than you.</p></div><button class="flg" data-flag="e4p15" data-flagged="{{ ef.e4p15 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+          <div class="psg" data-passage="e4p16"><div class="pc"><p class="pb">That’s the whole point of doing the arithmetic before you fall in love with the word. Sell felt like relief because it felt like an ending. But the ending you actually want isn’t the sale. It’s the security the sale was supposed to buy. And once you’re clear that that’s the destination, you can finally tell which road leads to it, and which one just looks like it does from the start.</p></div><button class="flg" data-flag="e4p16" data-flagged="{{ ef.e4p16 }}" onClick="{{ onFlagToggle }}"><span class="fl0">too close to home?</span><span class="fl1">flagged</span></button></div>
+        </div>
+
+        <div data-print="hide" style="margin-top:56px;border-top:1px solid #C8C4BB;padding-top:24px;display:flex;justify-content:flex-end;">
+          <button onClick="{{ goClose }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:14px 24px;font-size:15px;font-weight:500;" style-hover="{{ btnDarkHover }}">Continue to the close</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ================= CLOSE ================= -->
+  <sc-if value="{{ flags.close }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Close" style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,72px) 96px;">
+      <div style="border-bottom:1px solid #0A0A0A;padding-bottom:24px;max-width:64ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#D64A1F;">Close · the eighth lock</span>
+        <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.05;letter-spacing:-0.025em;margin:16px 0 0;max-width:24ch;">Where this goes from here. Nowhere, without you.</h2>
+      </div>
+
+      <section style="margin-top:40px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">The standing offer</span>
+        <p style="font-size:17px;line-height:1.62;color:#0A0A0A;margin:14px 0 0;">The building is yours, the income is yours, and so is all of this. The readback, the reframe, the four essays, and the reasoning underneath them. Forward it. Hand it to your broker, your lawyer, your family. It was written to be used. If any of it is worth a real conversation, you know where we are.</p>
+      </section>
+
+      <section style="margin-top:40px;border-top:1px solid #C8C4BB;padding-top:32px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">For the two of you</span>
+        <p style="font-size:14px;line-height:1.6;color:#0A0A0A;margin:12px 0 0;">Two working papers sit behind this site: <a href="The Decision Brief.dc.html" style="color:#D64A1F;text-decoration:underline;text-underline-offset:3px;">the decision brief</a> and <a href="The Panel Kit.dc.html" style="color:#D64A1F;text-decoration:underline;text-underline-offset:3px;">the panel kit</a>. They carry numbers and names this site leaves out. For you and your advisors only; forward the site, keep the papers.</p>
+      </section>
+
+      <section style="margin-top:40px;border-top:1px solid #C8C4BB;padding-top:32px;max-width:70ch;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;">The record</span>
+        <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:12px 0 0;">Everything you affirm, correct, add, or flag collects here, saved in your browser. Download it as a single plain-text file and send it back. That becomes the agenda if we ever talk.</p>
+        <sc-if value="{{ hasRecord }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ recordLines }}" as="r" hint-placeholder-count="3">
+              <div style="border-left:2px solid #C8C4BB;padding:4px 0 4px 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:{{ r.kindColor }};flex-shrink:0;min-width:96px;">{{ r.kind }}</span>
+                <span style="font-size:14px;line-height:1.5;color:#0A0A0A;">{{ r.text }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noRecord }}" hint-placeholder-val="{{ true }}">
+          <p style="font-size:14px;font-style:italic;color:#6B6862;margin:16px 0 0;">Nothing on the record yet.</p>
+        </sc-if>
+        <div style="margin-top:22px;">
+          <button onClick="{{ onDownloadRecord }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;" style-hover="{{ btnDarkHover }}">Download the record</button>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- FOOTER -->
+  <footer data-print="hide" style="border-top:1px solid #0A0A0A;">
+    <div style="max-width:1180px;margin:0 auto;padding:24px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="border-left:3px solid #D64A1F;padding:4px 0 4px 16px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6862;">v1 · prepared for Adam and Trudy Mahler · Dark Horse Works · Demand Discovery</span>
+      </div>
+      <button onClick="{{ onReset }}" style="background:none;border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;text-decoration:underline;text-underline-offset:3px;" style-hover="color:#0A0A0A;">Reset session</button>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#D64A1F&quot;,&quot;options&quot;:[&quot;#D64A1F&quot;,&quot;#B8593E&quot;,&quot;#0A0A0A&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  KEY = 'dhw.mahler.v1.2026-07';
+  SURF = ['engage', 'listen', 'bridge', 'essay1', 'essay2', 'essay3', 'essay4', 'close'];
+  E1_IDS = Array.from({ length: 21 }, (_, i) => 'e1p' + (i + 1));
+  E2_IDS = Array.from({ length: 21 }, (_, i) => 'e2p' + (i + 1));
+  E3_IDS = Array.from({ length: 19 }, (_, i) => 'e3p' + (i + 1));
+  E4_IDS = Array.from({ length: 16 }, (_, i) => 'e4p' + (i + 1));
+
+  state = this.load();
+
+  load() {
+    const d = this.defaults();
+    try {
+      const s = JSON.parse(localStorage.getItem(this.KEY));
+      if (s && s.v === d.v) return Object.assign({}, d, s, { editId: null, editDraft: '' });
+    } catch (e) {}
+    return d;
+  }
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); } catch (e) {} }
+  update(u) { this.setState(u, () => this.save()); }
+
+  defaults() {
+    return {
+      v: 1,
+      surface: 'engage',
+      listenIndex: 0,
+      listenExpanded: {},
+      editId: null, editDraft: '',
+      listenAddDraft: '',
+      flagMode: false,
+      cruxFrames: false,
+      theme: 'light',
+      fontScale: 0,
+      essayFlags: {},
+      listen: [
+        { id: 'l1', tag: 'We heard', headline: 'One space, two addresses.', face: 'The property works as a single facility of roughly 20,000 square feet, but it is legally two parcels, the smaller of them about 5,000 square feet, with the dividing wall taken out. On paper it is two addresses. In daily use it is one room.', correction: '', status: '' },
+        { id: 'l2', tag: 'We heard', headline: 'You built the income. You kept it.', face: 'You built Mahler Machining over decades, sold the business about nineteen years ago, and kept the building. Since then the building has been the retirement decision, and the business has carried your name through two owners.', correction: '', status: '' },
+        { id: 'l3', tag: 'We heard', headline: 'Your tenant is the second owner of your old business.', face: 'The company that bought the business about four years ago is your current tenant, still operating as Mahler Machining. Roughly a year ago they signed a five-year lease across both buildings. About four years remain.', correction: '', status: '' },
+        { id: 'l4', tag: 'We heard', headline: 'Your rent sits a little above the market.', face: 'Your lease is priced slightly above what the market charges today. That premium is something you would give up the day you release them, and it means any replacement tenant re-leases at a step down.', correction: '', status: '' },
+        { id: 'l5', tag: 'We heard', headline: 'The tenant is succeeding, and wants out early.', face: 'Their business has grown past the space. They need something much larger and want out of the remaining term. The move is right for their business. Whether its cost is yours is the open question.', correction: '', status: '' },
+        { id: 'l6', tag: 'We heard', headline: 'You feel complete, and you have already given.', face: 'You have made concessions over the years and you consider the agreement settled. You are not inclined to fund someone else\u2019s expansion, and you do not see finding a replacement as your job.', correction: '', status: '' },
+        { id: 'l7', tag: 'We heard', headline: 'The preference is to sell, cleanly.', face: 'The outcome you would most like is to sell the building and simplify the retirement picture.', correction: '', status: '' },
+        { id: 'l8', tag: 'We heard', headline: 'The brokers have not produced, and the clock is running.', face: 'No sublease and no sale, and the listing is about to expire. You want advice you can trust on what to do next.', correction: '', status: '' }
+      ]
+    };
+  }
+
+  componentDidMount() {
+    const h = (window.location.hash || '').replace('#', '');
+    if (h && (this.SURF.indexOf(h) >= 0 || h === 'crux')) this.update(() => ({ surface: h }));
+    this._onKey = (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      const t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (ev.key >= '1' && ev.key <= '8') { this.go(this.SURF[parseInt(ev.key, 10) - 1]); ev.preventDefault(); }
+    };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); clearTimeout(this._adv); }
+
+  go(surface) { this.update(() => ({ surface })); window.scrollTo(0, 0); }
+
+  // ---- listen ----
+  openEdit(item) { this.setState({ editId: item.id, editDraft: item.correction || item.face }); }
+  cancelEdit() { this.setState({ editId: null, editDraft: '' }); }
+  saveCorrection() {
+    const { editId: id, editDraft: d } = this.state;
+    const txt = (d || '').trim();
+    if (!txt) { this.cancelEdit(); return; }
+    this.update((s) => ({
+      listen: s.listen.map((x) => x.id === id ? Object.assign({}, x, { correction: txt, status: 'edited' }) : x),
+      editId: null, editDraft: ''
+    }));
+  }
+  reviewAndAdvance(id, status) {
+    const list = this.state.listen;
+    const idx = list.findIndex((x) => x.id === id);
+    this.update((s) => ({ listen: s.listen.map((x) => x.id === id ? Object.assign({}, x, { status: x.status === status ? '' : status }) : x) }));
+    clearTimeout(this._adv);
+    if (idx > -1 && idx < list.length - 1) {
+      this._adv = setTimeout(() => this.update((s) => ({ listenIndex: Math.min(idx + 1, s.listen.length - 1) })), 480);
+    }
+  }
+  toggleExpand(id) { this.update((s) => ({ listenExpanded: Object.assign({}, s.listenExpanded, { [id]: !s.listenExpanded[id] }) })); }
+  listenGoTo(i) { clearTimeout(this._adv); this.update(() => ({ listenIndex: i, editId: null, editDraft: '' })); }
+  addListen() {
+    const txt = (this.state.listenAddDraft || '').trim();
+    if (!txt) return;
+    this.update((s) => ({
+      listen: s.listen.concat([{ id: 'lx' + Date.now(), tag: 'You added', headline: 'Added by you', face: txt, correction: '', status: '', added: true }]),
+      listenAddDraft: '', listenIndex: s.listen.length
+    }));
+  }
+
+  // ---- flags ----
+  toggleEssayFlag(ev) {
+    const el = ev.currentTarget;
+    const id = el.getAttribute('data-flag');
+    if (!id) return;
+    const wrap = el.closest('[data-passage]');
+    const p = wrap ? wrap.querySelector('p') : null;
+    const raw = p ? p.textContent.replace(/\s+/g, ' ').trim() : '';
+    const excerpt = raw.length > 110 ? raw.slice(0, 110).trim() + '\u2026' : raw;
+    this.update((s) => {
+      const f = Object.assign({}, s.essayFlags);
+      if (f[id]) delete f[id]; else f[id] = excerpt;
+      return { essayFlags: f };
+    });
+  }
+
+  // ---- record ----
+  recordEntries() {
+    const s = this.state;
+    const out = [];
+    s.listen.forEach((x) => {
+      if (x.added) { out.push({ kind: 'Added', text: x.face }); return; }
+      if (x.status === 'lands') out.push({ kind: 'Affirmed', text: x.headline });
+      if (x.correction) out.push({ kind: 'Corrected', text: x.headline + ' \u00b7 \u201c' + x.correction + '\u201d' });
+      if (x.status === 'skip') out.push({ kind: 'Skipped', text: x.headline });
+    });
+    const flagText = (ids, label) => ids.forEach((id) => { if (s.essayFlags[id]) out.push({ kind: label, text: '\u201c' + s.essayFlags[id] + '\u201d' }); });
+    flagText(this.E1_IDS, 'Essay I flag');
+    flagText(this.E2_IDS, 'Essay II flag');
+    flagText(this.E3_IDS, 'Essay III flag');
+    flagText(this.E4_IDS, 'Essay IV flag');
+    return out;
+  }
+  downloadRecord() {
+    const lines = this.recordEntries().map((r) => r.kind + ' \u00b7 ' + r.text);
+    const txt = ['Replace before release \u00b7 the record', 'Prepared for Adam and Trudy Mahler', 'Compiled ' + new Date().toISOString().slice(0, 10), ''].concat(lines.length ? lines : ['Nothing on the record yet.']).join('\n');
+    const blob = new Blob([txt], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'mahler-record.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
+  reset() {
+    if (typeof confirm === 'function' && !confirm('Reset this site? All affirmations, corrections, additions, and flags will be cleared.')) return;
+    try { localStorage.removeItem(this.KEY); } catch (e) {}
+    this.setState(this.defaults(), () => this.save());
+    window.scrollTo(0, 0);
+  }
+
+  applyPrefs() {
+    try {
+      const el = document.documentElement;
+      el.setAttribute('data-theme', this.state.theme === 'dark' ? 'dark' : 'light');
+      el.setAttribute('data-fs', String(this.state.fontScale || 0));
+    } catch (e) {}
+  }
+
+  // ===== render =====
+  renderVals() {
+    this.applyPrefs();
+    const s = this.state;
+    const ACCENT = this.props.accentColor || '#D64A1F';
+    const MONO = "'JetBrains Mono',monospace";
+    const flags = {
+      engage: s.surface === 'engage', crux: s.surface === 'crux', listen: s.surface === 'listen', bridge: s.surface === 'bridge',
+      essay1: s.surface === 'essay1', essay2: s.surface === 'essay2', essay3: s.surface === 'essay3',
+      essay4: s.surface === 'essay4', close: s.surface === 'close'
+    };
+
+    const labels = { engage: 'Landing', listen: 'Listen', bridge: 'Bridge', essay1: 'Essay I', essay2: 'Essay II', essay3: 'Essay III', essay4: 'Essay IV', close: 'Close' };
+    const navItems = this.SURF.map((key, i) => {
+      const active = s.surface === key;
+      return {
+        key, label: labels[key], num: String(i + 1).padStart(2, '0'),
+        onClick: () => this.go(key),
+        style: { background: 'none', border: 'none', padding: '8px 8px', display: 'flex', alignItems: 'center', gap: '6px', color: active ? '#0A0A0A' : '#6B6862', borderBottom: active ? '2px solid ' + ACCENT : '2px solid transparent', transition: 'color 150ms ease' },
+        hoverStyle: { color: '#0A0A0A' },
+        numStyle: { fontFamily: MONO, fontSize: '10px', color: active ? ACCENT : '#C8C4BB' }
+      };
+    });
+    const idx = this.SURF.indexOf(s.surface);
+    const progressPct = idx < 0 ? '0%' : Math.round(((idx + 1) / this.SURF.length) * 100) + '%';
+    const cruxActive = s.surface === 'crux';
+    const cruxLinkStyle = { background: 'none', border: '1px solid ' + (cruxActive ? '#0A0A0A' : '#C8C4BB'), color: cruxActive ? '#0A0A0A' : '#6B6862', padding: '7px 14px', fontSize: '13px' };
+
+    const btnDarkHover = { background: '#1A1A1A' };
+    const ghostHover = { background: 'rgba(10,10,10,0.04)' };
+    const ghostHoverG = { background: 'rgba(10,10,10,0.06)' };
+
+    // ---- listen ----
+    const tagColors = { 'We heard': '#6B6862', 'You added': '#0A0A0A' };
+    const list = s.listen;
+    const total = list.length;
+    const reviewed = list.filter((x) => x.status).length;
+    const li = Math.min(Math.max(s.listenIndex || 0, 0), Math.max(total - 1, 0));
+    const cur = list[li] || list[0];
+    const railFor = (st) => st === 'lands' ? ACCENT : st === 'skip' ? '#C8C4BB' : st === 'edited' ? '#6B6862' : 'transparent';
+    const editing = s.editId === cur.id;
+    const affirmed = cur.status === 'lands';
+    const skipped = cur.status === 'skip';
+    const corrected = !!cur.correction;
+    const expanded = !!s.listenExpanded[cur.id];
+    const listenCurrent = {
+      num: String(li + 1).padStart(2, '0'),
+      numColor: affirmed ? ACCENT : '#C8C4BB',
+      tag: cur.tag, tagColor: tagColors[cur.tag] || '#6B6862',
+      headline: cur.headline, face: cur.face, correction: cur.correction,
+      railColor: railFor(cur.status),
+      editing,
+      hasDetail: !cur.added && !editing,
+      onToggleDetail: () => this.toggleExpand(cur.id),
+      expandLabel: expanded ? 'Less' : 'More context',
+      onAffirm: () => this.reviewAndAdvance(cur.id, 'lands'),
+      onNotQuite: () => this.openEdit(cur),
+      onSkip: () => this.reviewAndAdvance(cur.id, 'skip'),
+      affirmLabel: affirmed ? 'Affirmed' : 'This lands',
+      affirmStyle: { background: affirmed ? ACCENT : 'none', color: affirmed ? '#fff' : '#4A4A4A', border: '1px solid ' + (affirmed ? ACCENT : '#C8C4BB'), padding: '9px 18px', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' },
+      affirmHover: affirmed ? { background: '#b83d16' } : ghostHover,
+      notQuiteLabel: cur.status === 'edited' ? 'Edited' : 'Not quite',
+      notQuiteStyle: { background: cur.status === 'edited' ? '#0A0A0A' : '#E6E3DC', color: cur.status === 'edited' ? '#F2F0EB' : '#0A0A0A', border: '1px solid #0A0A0A', padding: '9px 18px', fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap' },
+      notQuiteHover: cur.status === 'edited' ? { background: '#1A1A1A' } : { background: '#dcd8cf' },
+      skipLabel: skipped ? 'Skipped' : 'Skip',
+      skipStyle: { background: skipped ? '#E6E3DC' : 'none', color: '#6B6862', border: '1px solid #C8C4BB', padding: '9px 18px', fontSize: '14px', whiteSpace: 'nowrap' }
+    };
+    const faceVis = !editing && !corrected;
+    const lf = {};
+    for (let i = 1; i <= 8; i++) lf['lf' + i] = faceVis && cur.id === 'l' + i;
+    const lfAdded = faceVis && !!cur.added;
+    const lfCorrected = !editing && corrected;
+    const lx = {};
+    for (let i = 1; i <= 8; i++) lx['lx' + i] = cur.id === 'l' + i && expanded && !editing;
+    const listenRail = list.map((it, i) => {
+      const st = it.status;
+      const isCur = i === li;
+      const fill = st === 'lands' ? ACCENT : st === 'edited' ? '#0A0A0A' : st === 'skip' ? '#C8C4BB' : 'transparent';
+      return { onClick: () => this.listenGoTo(i),
+        style: { width: isCur ? '32px' : '20px', height: '7px', background: fill, border: '1px solid ' + (fill === 'transparent' ? '#C8C4BB' : fill), outline: isCur ? '1px solid #0A0A0A' : 'none', outlineOffset: '2px', cursor: 'pointer', padding: 0, transition: 'width 200ms ease' } };
+    });
+    const listenAtStart = li === 0;
+    const listenAtEnd = li >= total - 1;
+
+    // ---- essay flags ----
+    const ef = {};
+    this.E1_IDS.concat(this.E2_IDS, this.E3_IDS, this.E4_IDS).forEach((id) => { ef[id] = !!s.essayFlags[id]; });
+
+    // ---- record ----
+    const entries = this.recordEntries();
+    const kindColors = { 'Affirmed': ACCENT, 'Corrected': '#0A0A0A', 'Added': '#0A0A0A', 'Skipped': '#6B6862', 'Essay I flag': ACCENT, 'Essay II flag': ACCENT, 'Essay III flag': ACCENT, 'Essay IV flag': ACCENT };
+    const recordLines = entries.map((r) => ({ kind: r.kind, text: r.text, kindColor: kindColors[r.kind] || '#6B6862' }));
+
+    return Object.assign({
+      flags, navItems, progressPct, cruxLinkStyle,
+      cruxFrames: !!s.cruxFrames,
+      cruxFramesLabel: s.cruxFrames ? 'Hide the nine framings' : 'Show all nine, scored',
+      onCruxFrames: () => this.update((st) => ({ cruxFrames: !st.cruxFrames })),
+      prefBtnStyle: { background: 'none', border: '1px solid #C8C4BB', color: '#6B6862', padding: '7px 10px', fontSize: '12px', fontFamily: MONO },
+      themeLabel: s.theme === 'dark' ? 'Light mode' : 'Dark mode',
+      onTheme: () => this.update((st) => ({ theme: st.theme === 'dark' ? 'light' : 'dark' })),
+      fsLabel: ['Text · A', 'Text · A+', 'Text · A++'][s.fontScale || 0],
+      onFs: () => this.update((st) => ({ fontScale: ((st.fontScale || 0) + 1) % 3 })),
+      goEngage: () => this.go('engage'), goCrux: () => this.go('crux'), goListen: () => this.go('listen'), goBridge: () => this.go('bridge'),
+      goEssay1: () => this.go('essay1'), goEssay2: () => this.go('essay2'), goEssay3: () => this.go('essay3'),
+      goEssay4: () => this.go('essay4'), goClose: () => this.go('close'),
+      btnDarkHover, ghostHover, ghostHoverG,
+      listenProgress: reviewed + ' of ' + total,
+      listenCurrent, lfAdded, lfCorrected, listenRail,
+      listenStepLabel: (li + 1) + ' / ' + total,
+      listenNextLabel: listenAtEnd ? 'Go to the bridge' : 'Next point',
+      onListenNext: () => listenAtEnd ? this.go('bridge') : this.listenGoTo(Math.min(li + 1, total - 1)),
+      onListenPrev: () => this.listenGoTo(Math.max(li - 1, 0)),
+      listenPrevStyle: { background: 'none', border: '1px solid ' + (listenAtStart ? '#E6E3DC' : '#0A0A0A'), color: listenAtStart ? '#C8C4BB' : '#0A0A0A', padding: '11px 22px', fontSize: '14px', pointerEvents: listenAtStart ? 'none' : 'auto' },
+      listenNextStyle: { background: '#0A0A0A', border: 'none', color: '#F2F0EB', padding: '12px 24px', fontSize: '14px', fontWeight: 500 },
+      editDraft: s.editDraft,
+      onEditChange: (e) => this.setState({ editDraft: e.target.value }),
+      onCancelEdit: () => this.cancelEdit(),
+      onSaveCorrection: () => this.saveCorrection(),
+      listenAddDraft: s.listenAddDraft,
+      onListenAddChange: (e) => this.setState({ listenAddDraft: e.target.value }),
+      onListenAdd: () => this.addListen(),
+      // essays
+      ef, onFlagToggle: (ev) => this.toggleEssayFlag(ev),
+      fm: s.flagMode ? 'on' : 'off',
+      flagModeLabel: s.flagMode ? 'Done flagging' : 'Flag a passage',
+      onFlagMode: () => this.update((st) => ({ flagMode: !st.flagMode })),
+      onTocJump: (e) => {
+        e.preventDefault();
+        const el = document.getElementById(e.currentTarget.getAttribute('data-target'));
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 76);
+      },
+      // close / record
+      hasRecord: recordLines.length > 0, noRecord: recordLines.length === 0, recordLines,
+      onDownloadRecord: () => this.downloadRecord(),
+      onReset: () => this.reset()
+    }, lf, lx);
+  }
+}
+</script>
+</body>
+</html>

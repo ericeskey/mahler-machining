@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>The Panel Kit · Dark Horse Works</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#F2F0EB;color:#0A0A0A;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  *,*::before,*::after{box-sizing:border-box;}
+  button{font-family:inherit;cursor:pointer;}
+  input{font-family:inherit;}
+  a{color:#0A0A0A;}
+  a:hover{color:#0A0A0A;}
+  ::selection{background:#0A0A0A;color:#F2F0EB;}
+  .ey{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862;}
+  .eyr{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#D64A1F;}
+  .stat{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#0A0A0A;margin:14px 0 0;}
+  .tgl{background:none;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#D64A1F;text-decoration:underline;text-underline-offset:3px;}
+  .cand{border-top:1px solid #C8C4BB;padding:14px 0;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;}
+  .crank{font-family:'JetBrains Mono',monospace;font-size:13px;color:#0A0A0A;}
+  .cname{font-size:15.5px;font-weight:700;color:#0A0A0A;line-height:1.3;margin:0;}
+  .cfirm{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;color:#6B6862;margin-left:8px;font-weight:400;}
+  .cwhy{grid-column:2;font-size:14px;line-height:1.55;color:#0A0A0A;margin:0;}
+  .cflag{grid-column:2;font-size:13px;line-height:1.5;color:#6B6862;margin:0;}
+  .qb{border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;margin-top:18px;max-width:66ch;}
+  .qq{font-size:15.5px;font-weight:700;line-height:1.45;color:#0A0A0A;margin:0;}
+  .qs{font-size:13.5px;line-height:1.55;color:#0A0A0A;margin:8px 0 0;}
+  .qw{font-size:13.5px;line-height:1.55;color:#6B6862;margin:6px 0 0;}
+  .foot{margin-top:48px;border-top:1px solid #C8C4BB;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:72ch;}
+  .fprev{background:none;border:1px solid #0A0A0A;color:#0A0A0A;padding:11px 22px;font-size:14px;}
+  .fnext{background:#0A0A0A;border:none;color:#F2F0EB;padding:12px 24px;font-size:14px;font-weight:500;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  @media print{[data-print="hide"]{display:none !important;}html,body{background:#fff !important;}}
+</style>
+</helmet>
+
+<div data-screen-label="The Panel Kit" style="min-height:100vh;background:#F2F0EB;">
+  <div data-print="hide" style="height:3px;background:#0A0A0A;width:100%;"></div>
+
+  <!-- NAV -->
+  <header data-print="hide" style="position:sticky;top:0;z-index:50;background:#F2F0EB;border-bottom:1px solid #C8C4BB;">
+    <div style="max-width:1080px;margin:0 auto;padding:14px clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <button onClick="{{ goOver }}" style="background:none;border:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px;">
+        <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.14em;color:#0A0A0A;">DARK HORSE WORKS</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;">The panel kit</span>
+      </button>
+      <nav style="display:flex;align-items:stretch;gap:2px;flex-wrap:wrap;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+          <button onClick="{{ n.onClick }}" style="{{ n.style }}" style-hover="{{ n.hoverStyle }}">
+            <span style="{{ n.numStyle }}">{{ n.num }}</span>
+            <span style="font-size:14px;font-weight:500;">{{ n.label }}</span>
+          </button>
+        </sc-for>
+      </nav>
+    </div>
+    <div style="height:2px;background:#E6E3DC;width:100%;">
+      <div style="height:2px;background:#D64A1F;width:{{ progressPct }};transition:width 300ms cubic-bezier(0.2,0.8,0.2,1);"></div>
+    </div>
+  </header>
+
+  <main style="max-width:1080px;margin:0 auto;padding:clamp(36px,6vh,64px) clamp(20px,5vw,72px) 96px;">
+
+    <!-- ============ OVERVIEW ============ -->
+    <sc-if value="{{ flags.over }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Overview">
+        <div style="max-width:66ch;">
+          <span class="eyr">Dark Horse Works · private working paper</span>
+          <h1 style="font-size:clamp(38px,5.5vw,58px);font-weight:900;line-height:1.0;letter-spacing:-0.035em;margin:20px 0 0;">The panel kit.</h1>
+          <p style="font-size:18px;line-height:1.55;color:#4A4A4A;margin:24px 0 0;">This is the hiring tool for your four advisors: a lawyer, a renting broker, a selling broker, and a tax and wealth planner. It matters because the team, not any single expert, is what keeps one confident voice from deciding your retirement. One screen per advisor: who to call, what to ask, and room to score the answers. Scores save in this browser and come out as one file at the end.</p>
+        </div>
+        <div style="margin-top:24px;border:1px solid #0A0A0A;background:#E6E3DC;padding:14px 18px;max-width:66ch;">
+          <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;line-height:1.6;color:#0A0A0A;margin:0;">Private. For Adam and Trudy only. Candidate names and your scores sit side by side here; hand no part of this to a candidate.</p>
+        </div>
+
+        <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+          <span class="ey">How to run it</span>
+          <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Ground rules for the interviews. They matter because they keep one charming meeting from deciding a retirement asset.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+            <p style="font-size:16px;line-height:1.6;margin:0;">Interview at least <strong>two finalists per seat</strong>, so every answer has something to be compared against.</p>
+            <p style="font-size:16px;line-height:1.6;margin:0;">Keep the leasing and sales interviews <strong>separate and blind to each other</strong> until both have reported back. That is the whole point of a panel.</p>
+            <p style="font-size:16px;line-height:1.6;margin:0;">A finalist who <strong>volunteers their own conflict points</strong> scores up, not down. Candor about incentives is the trait you are buying.</p>
+            <p style="font-size:16px;line-height:1.6;margin:0;">The total is a <strong>tie-breaker, not a verdict</strong>. One disqualifying answer, evasive on conflicts, blames the market, cannot produce a comparable file, outweighs a high total.</p>
+            <p style="font-size:16px;line-height:1.6;margin:0;">Verify credentials <strong>before</strong> the interview, not after. Registry names sit with each seat.</p>
+          </div>
+        </section>
+
+        <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:70ch;">
+          <span class="ey">The call order</span>
+          <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Who to phone, in what order. The order matters because each advisor’s work feeds the next one’s.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">01</span><p style="font-size:16px;line-height:1.6;margin:0;"><strong>Lawyer first.</strong> A first memo at a fixed price: what your lease actually says, how the two lots are legally set up, and what not to say to the tenant meanwhile. Nothing goes to the tenant before this exists.</p></div>
+            <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">02</span><p style="font-size:16px;line-height:1.6;margin:0;"><strong>Brokers second, quietly.</strong> Two renting brokers and two selling brokers pitch against each other, under a confidentiality agreement, from a one-page summary that names no address. Nobody gets the full lease yet.</p></div>
+            <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D64A1F;flex-shrink:0;">03</span><p style="font-size:16px;line-height:1.6;margin:0;"><strong>Wealth and tax last.</strong> Hire this seat once the lawyer’s memo and the brokers’ first price reads exist, so the tax math compares real choices, not guesses.</p></div>
+          </div>
+          <div style="margin-top:20px;border-left:3px solid #0A0A0A;padding:2px 0 2px 18px;max-width:64ch;">
+            <span class="ey">How they charge</span>
+            <p style="font-size:14px;line-height:1.6;color:#0A0A0A;margin:8px 0 0;">This matters because a fee’s shape can quietly steer the advice.</p>
+            <div style="margin:10px 0 0;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:14px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Brokers</strong> · fees are negotiable, never set by the regulator. Insist on a written fee for each outcome (a new tenant, a lease transfer, or a sale) and refuse one blended fee that pays the same whichever way the broker steers you.</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:14px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Lawyer</strong> · a fixed price for the first stage, then an estimate per stage after that.</p></div>
+<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:#6B6862;flex-shrink:0;">–</span><p style="font-size:14px;line-height:1.55;color:#0A0A0A;margin:0;"><strong>Tax and wealth</strong> · a fixed planning fee, kept separate from managing your money, with the full fee schedule in writing before they see your finances.</p></div></div>
+          </div>
+        </section>
+
+        <div class="foot">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;color:#6B6862;">Keys 1–6 jump between screens.</span>
+          <button onClick="{{ goS1 }}" class="fnext">Start · the renting broker</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ SEAT 1 ============ -->
+    <sc-if value="{{ flags.s1 }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seat 1 · Leasing">
+        <span class="eyr">Seat 1 of 4 · who would rent it</span>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0;">The renting broker</h2>
+        <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:14px 0 0;max-width:64ch;">This is the broker who finds tenants for buildings like yours and works for the owner, not the renter. The seat matters because every option you have, hold, transfer, or sell, rests on what a real tenant would pay for your space. The formal title to search: landlord-rep industrial leasing broker.</p>
+        <p class="stat">{{ s1Status }}</p>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Before the interview, check them in the BCFSA “Find a Professional” registry, both the person and the company that signs the agreement.</p>
+        <div style="margin-top:20px;border:1px solid #0A0A0A;background:#E6E3DC;padding:16px 20px;max-width:64ch;">
+          <span class="eyr">First call</span>
+          <p style="font-size:16px;font-weight:700;margin:8px 0 0;">Kevin Volz <span class="cfirm">Cushman &amp; Wakefield, Vancouver</span></p>
+          <p style="font-size:13.5px;line-height:1.55;color:#0A0A0A;margin:6px 0 0;">Strongest public fit for Tri-Cities, owner-side, small-to-mid-bay industrial.</p>
+        </div>
+        <button onClick="{{ onS1Short }}" class="tgl" style="margin-top:16px;" style-hover="color:#0A0A0A;">{{ s1ShortLabel }}</button>
+        <sc-if value="{{ s1Short }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;max-width:72ch;">
+            <div class="cand"><span class="crank">1 · 90</span><p class="cname">Kevin Volz<span class="cfirm">Cushman &amp; Wakefield</span></p><p class="cwhy">20+ years, 1,400+ industrial transactions, small-to-medium-bay focus across Fraser Valley, Tri-Cities, Maple Ridge; Tri-Cities Chamber and Coquitlam economic-development committee.</p><p class="cflag">Test whether Kevin himself runs the file, and his landlord-side versus tenant-side mix.</p></div>
+            <div class="cand"><span class="crank">2 · 88</span><p class="cname">Adam Mitchell<span class="cfirm">Colliers</span></p><p class="cwhy">450+ transactions across Burnaby, Tri-Cities, Western Fraser Valley; marketed a sold Coquitlam Mayfair Industrial Park site; can run a find-a-tenant search without losing sight of a sale.</p><p class="cflag">Also does occupier work; ask how he keeps a landlord frame on this mandate.</p></div>
+            <div class="cand"><span class="crank">3 · 85</span><p class="cname">Avison Young Industrial Advisory Group<span class="cfirm">Kerr · Lehman · White · Cartwright</span></p><p class="cwhy">204 transactions, 1.2M sq ft in 2024; a real team if finding tenants, transferring the lease, and courting buy-to-occupy buyers all run at once.</p><p class="cflag">Metro-wide rather than Tri-Cities niche; blends sales and leasing, so guard the lease-versus-sell distinction.</p></div>
+            <div class="cand"><span class="crank">4 · 84</span><p class="cname">Justin Fisher<span class="cfirm">CBRE</span></p><p class="cwhy">C$130M volume in 2024 across 21 sales and 19 leases; Vitacore’s 62,000 sq ft Port Coquitlam lease is directly relevant corridor work.</p><p class="cflag">Fraser Valley tilt; both landlord and tenant practice.</p></div>
+            <div class="cand"><span class="crank">5 · 80</span><p class="cname">Joe Inkster<span class="cfirm">CBRE</span></p><p class="cwhy">Team advised on 397 transactions and C$2.4B+ over five years; senior enough to challenge stale assumptions.</p><p class="cflag">Less Tri-Cities-specific in public materials.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:72ch;">
+          <span class="ey">The interview questions · ask as written, score each answer 1–5</span>
+          <button onClick="{{ onS1Grid }}" class="tgl" style-hover="color:#0A0A0A;">{{ s1GridLabel }}</button>
+        </div>
+        <sc-if value="{{ s1Grid }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div class="qb"><p class="qq">1. How will you discover which version of this property the market values most, while keeping our leverage intact?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · A quiet, ring-fenced user-sounding campaign; scenario-tests one combined bay vs. re-demise; clear rules on what is disclosed to the tenant and prospects.</p><p class="qw"><strong>Weak</strong> · Jumps to “we’ll blast it out”; treats leverage as an afterthought.</p></div>
+            <div class="qb"><p class="qq">2. Show us your last three Tri-Cities landlord-side industrial vacancy, sublease, or assignment files. How much of your last 24 months was landlord-side here versus tenant-side elsewhere?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Addresses, bay sizes, timelines, outcomes, and a real Tri-Cities landlord share.</p><p class="qw"><strong>Weak</strong> · Undated “we do this all the time,” or “we do both sides equally.”</p></div>
+            <div class="qb"><p class="qq">3. For ~20,000 sq ft combined on two legal parcels, what user sets do you test first, and what would make you separate the space?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Segments by manufacturing, service industrial, warehouse, owner-user; names the thresholds that justify re-demising.</p><p class="qw"><strong>Weak</strong> · Offers only rent comps.</p></div>
+            <div class="qb"><p class="qq">4. What would you do in the first 21 days that our current brokers likely did not?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Targeted call list, tour calendar, broker-to-broker canvass, specific collateral, decision gates.</p><p class="qw"><strong>Weak</strong> · Blames the market or the prior broker.</p></div>
+            <div class="qb"><p class="qq">5. How do you get paid if the path changes, replacement lease, to sublease consent, to sale? Where could your incentives distort?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Volunteers conflict points; proposes credits and clear fee mechanics.</p><p class="qw"><strong>Weak</strong> · Waves the question away.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;">
+          <span class="ey">Your scorecards · add each person you interview</span>
+          <sc-for list="{{ s1F }}" as="f" hint-placeholder-count="0">
+            <div style="border:1px solid #0A0A0A;background:#fff;padding:20px;margin-top:16px;max-width:72ch;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                <span style="font-size:17px;font-weight:700;">{{ f.name }}</span>
+                <div style="display:flex;gap:14px;align-items:baseline;">
+                  <span style="{{ f.totalStyle }}">{{ f.total }}</span>
+                  <button onClick="{{ f.onRemove }}" style="background:none;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">remove</button>
+                </div>
+              </div>
+              <sc-for list="{{ f.rows }}" as="q" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;border-top:1px solid #E6E3DC;padding-top:12px;">
+                  <span style="font-size:13.5px;color:#0A0A0A;flex:1 1 220px;">{{ q.label }}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button onClick="{{ q.c1 }}" style="{{ q.s1 }}">1</button>
+                    <button onClick="{{ q.c2 }}" style="{{ q.s2 }}">2</button>
+                    <button onClick="{{ q.c3 }}" style="{{ q.s3 }}">3</button>
+                    <button onClick="{{ q.c4 }}" style="{{ q.s4 }}">4</button>
+                    <button onClick="{{ q.c5 }}" style="{{ q.s5 }}">5</button>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #E6E3DC;padding-top:14px;">
+                <sc-for list="{{ f.checks }}" as="c" hint-placeholder-count="5">
+                  <button onClick="{{ c.onToggle }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;">
+                <button onClick="{{ f.onDq }}" style="{{ f.dqStyle }}">{{ f.dqLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;max-width:72ch;">
+            <input value="{{ s1Draft }}" onChange="{{ onS1Draft }}" placeholder="Finalist name" style="flex:1;min-width:200px;border:1px solid #0A0A0A;background:#fff;padding:11px 14px;font-size:14px;">
+            <button onClick="{{ onS1Add }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:11px 18px;font-size:14px;">Add finalist</button>
+          </div>
+        </div>
+        <div class="foot">
+          <button onClick="{{ goOver }}" class="fprev">Overview</button>
+          <button onClick="{{ goS2 }}" class="fnext">Next · the selling broker</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ SEAT 2 ============ -->
+    <sc-if value="{{ flags.s2 }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seat 2 · Sales">
+        <span class="eyr">Seat 2 of 4 · who would buy it</span>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0;">The selling broker</h2>
+        <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:14px 0 0;max-width:64ch;">This is the broker who sells industrial buildings and knows who is buying them. The seat matters because “sell it” only becomes a real option once someone who writes cheques says what they would pay, with the tenant in place or with the building empty. The formal title to search: industrial investment-sales broker.</p>
+        <p class="stat">{{ s2Status }}</p>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Check them in BCFSA too, and confirm whether the job covers the sale only or quietly captures the renting work as well. Keep this seat at a different firm from Seat 1, at least until both have reported.</p>
+        <div style="margin-top:20px;border:1px solid #0A0A0A;background:#E6E3DC;padding:16px 20px;max-width:64ch;">
+          <span class="eyr">First call</span>
+          <p style="font-size:16px;font-weight:700;margin:8px 0 0;">Joel Barnett <span class="cfirm">CBRE, Vancouver</span></p>
+          <p style="font-size:13.5px;line-height:1.55;color:#0A0A0A;margin:6px 0 0;">Strongest documented disposition record across investor and owner-user channels.</p>
+        </div>
+        <button onClick="{{ onS2Short }}" class="tgl" style="margin-top:16px;" style-hover="color:#0A0A0A;">{{ s2ShortLabel }}</button>
+        <sc-if value="{{ s2Short }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;max-width:72ch;">
+            <div class="cand"><span class="crank">1 · 91</span><p class="cname">Joel Barnett<span class="cfirm">CBRE</span></p><p class="cwhy">C$1B+ closed for owners, private investors, institutions, and owner-occupiers; #1 industrial broker, CBRE Vancouver, 2025.</p><p class="cflag">Probe his exact Coquitlam comparables.</p></div>
+            <div class="cand"><span class="crank">2 · 87</span><p class="cname">Adam Mitchell<span class="cfirm">Colliers</span></p><p class="cwhy">Best Tri-Cities fit if the likely buyer is a business that would move in, rather than an investor buying the rent.</p><p class="cflag">Test how he values income versus vacant possession.</p></div>
+            <div class="cand"><span class="crank">3 · 85</span><p class="cname">Justin Fisher<span class="cfirm">CBRE</span></p><p class="cwhy">21 sales and 19 leases in 2024; credible on owner-user demand and replacement-tenant scenarios at once.</p><p class="cflag">Development and strata tilt; test Coquitlam investor depth.</p></div>
+            <div class="cand"><span class="crank">4 · 83</span><p class="cname">Stirling Richmond<span class="cfirm">CBRE Private Capital</span></p><p class="cwhy">The numbers specialist: what income buildings are worth and how buyers finance them; C$2.5B+ analyzed.</p><p class="cflag">More big-investor world than local tenant world.</p></div>
+            <div class="cand"><span class="crank">5 · 81</span><p class="cname">Avison Young Industrial Advisory Group<span class="cfirm">Kerr · Lehman · White · Cartwright</span></p><p class="cwhy">Team test of both freestanding owner-user buyers and investment-sale interest.</p><p class="cflag">Breadth can blur the independence line if used for both seats.</p></div>
+            <div class="cand"><span class="crank">6 · 79</span><p class="cname">Bruce Hynds<span class="cfirm">CBRE</span></p><p class="cwhy">725 industrial and commercial transactions since 1984; deep operational fluency.</p><p class="cflag">Recent local comparables thinner in public sources.</p></div>
+          </div>
+        </sc-if>
+        <p style="font-size:13.5px;line-height:1.55;color:#6B6862;margin:18px 0 0;max-width:64ch;">Note on your above-market rent: selling with the lease in place is weaker than it looks, because a buyer will not pay full price for high rent from a tenant who is visibly trying to leave. A strong candidate raises this without being asked.</p>
+        <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:72ch;">
+          <span class="ey">The interview questions · ask as written, score each answer 1–5</span>
+          <button onClick="{{ onS2Grid }}" class="tgl" style-hover="color:#0A0A0A;">{{ s2GridLabel }}</button>
+        </div>
+        <sc-if value="{{ s2Grid }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div class="qb"><p class="qq">1. Which buyer pools are genuinely in play, private investors, owner-users, split-parcel buyers, developers, and why?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Segments the market; explains how the in-place lease helps or hurts each pool.</p><p class="qw"><strong>Weak</strong> · “All of the above.”</p></div>
+            <div class="qb"><p class="qq">2. How would you test leased-fee value against vacant-possession value without giving the tenant or the market leverage?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Controlled outreach, staged pricing hypotheses, information discipline.</p><p class="qw"><strong>Weak</strong> · Public marketing on day one.</p></div>
+            <div class="qb"><p class="qq">3. What does the two-parcel structure do to financing, underwriting, and buyer psychology?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Talks title, lenders, owner-user flexibility, whether the split widens or narrows the pool.</p><p class="qw"><strong>Weak</strong> · “Probably doesn’t matter.”</p></div>
+            <div class="qb"><p class="qq">4. Give us three recent industrial sales where lease status materially changed value. What did buyers care about most?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Specific examples.</p><p class="qw"><strong>Weak</strong> · Stays theoretical.</p></div>
+            <div class="qb"><p class="qq">5. If selling today were not the best path, what evidence would you expect to find?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Intellectually honest; names what would disconfirm their thesis.</p><p class="qw"><strong>Weak</strong> · Sounds like a pitch deck.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;">
+          <span class="ey">Your scorecards · add each person you interview</span>
+          <sc-for list="{{ s2F }}" as="f" hint-placeholder-count="0">
+            <div style="border:1px solid #0A0A0A;background:#fff;padding:20px;margin-top:16px;max-width:72ch;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                <span style="font-size:17px;font-weight:700;">{{ f.name }}</span>
+                <div style="display:flex;gap:14px;align-items:baseline;">
+                  <span style="{{ f.totalStyle }}">{{ f.total }}</span>
+                  <button onClick="{{ f.onRemove }}" style="background:none;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">remove</button>
+                </div>
+              </div>
+              <sc-for list="{{ f.rows }}" as="q" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;border-top:1px solid #E6E3DC;padding-top:12px;">
+                  <span style="font-size:13.5px;color:#0A0A0A;flex:1 1 220px;">{{ q.label }}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button onClick="{{ q.c1 }}" style="{{ q.s1 }}">1</button>
+                    <button onClick="{{ q.c2 }}" style="{{ q.s2 }}">2</button>
+                    <button onClick="{{ q.c3 }}" style="{{ q.s3 }}">3</button>
+                    <button onClick="{{ q.c4 }}" style="{{ q.s4 }}">4</button>
+                    <button onClick="{{ q.c5 }}" style="{{ q.s5 }}">5</button>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #E6E3DC;padding-top:14px;">
+                <sc-for list="{{ f.checks }}" as="c" hint-placeholder-count="5">
+                  <button onClick="{{ c.onToggle }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;">
+                <button onClick="{{ f.onDq }}" style="{{ f.dqStyle }}">{{ f.dqLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;max-width:72ch;">
+            <input value="{{ s2Draft }}" onChange="{{ onS2Draft }}" placeholder="Finalist name" style="flex:1;min-width:200px;border:1px solid #0A0A0A;background:#fff;padding:11px 14px;font-size:14px;">
+            <button onClick="{{ onS2Add }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:11px 18px;font-size:14px;">Add finalist</button>
+          </div>
+        </div>
+        <div class="foot">
+          <button onClick="{{ goS1 }}" class="fprev">The renting broker</button>
+          <button onClick="{{ goS3 }}" class="fnext">Next · the lawyer</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ SEAT 3 ============ -->
+    <sc-if value="{{ flags.s3 }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seat 3 · Lawyer">
+        <span class="eyr">Seat 3 of 4 · what the lease allows</span>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0;">The lawyer</h2>
+        <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:14px 0 0;max-width:64ch;">This is your lawyer for the lease and any deal that follows. The seat matters because your leverage lives in the lease’s exact words, and one friendly email can sign it away. The search: a BC commercial real estate lawyer.</p>
+        <p class="stat">{{ s3Status }}</p>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Check them in the Law Society of BC Lawyer Directory: status, restrictions, discipline. Require a formal conflict check before they see the lease. This seat is hired first.</p>
+        <div style="margin-top:20px;border:1px solid #0A0A0A;background:#E6E3DC;padding:16px 20px;max-width:64ch;">
+          <span class="eyr">First call</span>
+          <p style="font-size:16px;font-weight:700;margin:8px 0 0;">Peter Anderson <span class="cfirm">Boughton Law, Vancouver</span></p>
+          <p style="font-size:13.5px;line-height:1.55;color:#0A0A0A;margin:6px 0 0;">Best practical commercial-leasing fit for a landlord-side surrender, assignment, and disposition file.</p>
+        </div>
+        <button onClick="{{ onS3Short }}" class="tgl" style="margin-top:16px;" style-hover="color:#0A0A0A;">{{ s3ShortLabel }}</button>
+        <sc-if value="{{ s3Short }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;max-width:72ch;">
+            <div class="cand"><span class="crank">1 · 90</span><p class="cname">Peter Anderson<span class="cfirm">Boughton Law</span></p><p class="cwhy">Best Lawyers for commercial leasing and real estate since 2021; a firm big enough for depth, right-sized so a mid-size private file gets senior attention.</p><p class="cflag">Boughton acts both sides; run the conflict check first.</p></div>
+            <div class="cand"><span class="crank">2 · 87</span><p class="cname">Serene Chow<span class="cfirm">Boughton Law</span></p><p class="cwhy">Leasing documents and negotiation, industrial included; strong on consent, surrender, restoration language.</p><p class="cflag">Less disposition emphasis than Anderson.</p></div>
+            <div class="cand"><span class="crank">3 · 85</span><p class="cname">Allison MacInnis<span class="cfirm">Fasken</span></p><p class="cwhy">20+ years across acquisitions and leasing; strong where lease restructure meets a sale.</p><p class="cflag">Large national firm; confirm partner-level day-to-day.</p></div>
+            <div class="cand"><span class="crank">4 · 83</span><p class="cname">Carmine Boskovich<span class="cfirm">Fasken</span></p><p class="cwhy">Co-leads the real estate practice; right if this becomes an end-the-lease-and-sell-in-one-moment deal or a complex two-parcel transaction.</p><p class="cflag">Likely a higher cost band than the file needs at the start.</p></div>
+            <div class="cand"><span class="crank">5 · 80</span><p class="cname">Chad Travis<span class="cfirm">Lawson Lundell</span></p><p class="cwhy">Leasing plus municipal and title; useful if the two-parcel history creates physical or planning complications.</p><p class="cflag">Less industrial-leasing depth in public materials.</p></div>
+            <div class="cand"><span class="crank">6 · 79</span><p class="cname">Serge Lakatos<span class="cfirm">BLG</span></p><p class="cwhy">Industrial lease drafting and negotiation at national scale.</p><p class="cflag">More institutional and big-file oriented than this mandate.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:72ch;">
+          <span class="ey">The interview questions · ask as written, score each answer 1–5</span>
+          <button onClick="{{ onS3Grid }}" class="tgl" style-hover="color:#0A0A0A;">{{ s3GridLabel }}</button>
+        </div>
+        <sc-if value="{{ s3Grid }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div class="qb"><p class="qq">1. Walk us through the landlord decision tree when a tenant asks for early relief but we want maximum sale optionality.</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Separates lease language, remedy election, consent rights, sale consequences.</p><p class="qw"><strong>Weak</strong> · Speaks in abstractions.</p></div>
+            <div class="qb"><p class="qq">2. On a first-pass lease review, what clauses are you hunting for before we answer the tenant at all?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Names assignment, subletting, consent standards, recapture, surrender, default, remedies, notice, estoppel and SNDA, relocation, operating-cost, demolition and redevelopment.</p><p class="qw"><strong>Weak</strong> · “It depends,” no checklist.</p></div>
+            <div class="qb"><p class="qq">3. How do you protect a landlord from waiving leverage while still sounding cooperative?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Reservation of rights, non-waiver language, controlled communications, sequencing of letters.</p><p class="qw"><strong>Weak</strong> · Casual about email correspondence.</p></div>
+            <div class="qb"><p class="qq">4. How would you coordinate with separate leasing and sales brokers without one process prejudicing the other?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Privileged issue memos, approved talking points, document-room controls, who says what to whom.</p><p class="qw"><strong>Weak</strong> · Assumes everyone can freestyle.</p></div>
+            <div class="qb"><p class="qq">5. Tell us about recent files: assignments, subleases, terminations, or landlords selling encumbered industrial property.</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Concrete and current.</p><p class="qw"><strong>Weak</strong> · Leans on broad reputation.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;">
+          <span class="ey">Your scorecards · add each person you interview</span>
+          <sc-for list="{{ s3F }}" as="f" hint-placeholder-count="0">
+            <div style="border:1px solid #0A0A0A;background:#fff;padding:20px;margin-top:16px;max-width:72ch;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                <span style="font-size:17px;font-weight:700;">{{ f.name }}</span>
+                <div style="display:flex;gap:14px;align-items:baseline;">
+                  <span style="{{ f.totalStyle }}">{{ f.total }}</span>
+                  <button onClick="{{ f.onRemove }}" style="background:none;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">remove</button>
+                </div>
+              </div>
+              <sc-for list="{{ f.rows }}" as="q" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;border-top:1px solid #E6E3DC;padding-top:12px;">
+                  <span style="font-size:13.5px;color:#0A0A0A;flex:1 1 220px;">{{ q.label }}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button onClick="{{ q.c1 }}" style="{{ q.s1 }}">1</button>
+                    <button onClick="{{ q.c2 }}" style="{{ q.s2 }}">2</button>
+                    <button onClick="{{ q.c3 }}" style="{{ q.s3 }}">3</button>
+                    <button onClick="{{ q.c4 }}" style="{{ q.s4 }}">4</button>
+                    <button onClick="{{ q.c5 }}" style="{{ q.s5 }}">5</button>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #E6E3DC;padding-top:14px;">
+                <sc-for list="{{ f.checks }}" as="c" hint-placeholder-count="3">
+                  <button onClick="{{ c.onToggle }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;">
+                <button onClick="{{ f.onDq }}" style="{{ f.dqStyle }}">{{ f.dqLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;max-width:72ch;">
+            <input value="{{ s3Draft }}" onChange="{{ onS3Draft }}" placeholder="Finalist name" style="flex:1;min-width:200px;border:1px solid #0A0A0A;background:#fff;padding:11px 14px;font-size:14px;">
+            <button onClick="{{ onS3Add }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:11px 18px;font-size:14px;">Add finalist</button>
+          </div>
+        </div>
+        <div class="foot">
+          <button onClick="{{ goS2 }}" class="fprev">The selling broker</button>
+          <button onClick="{{ goS4 }}" class="fnext">Next · the planner</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ SEAT 4 ============ -->
+    <sc-if value="{{ flags.s4 }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Seat 4 · Wealth">
+        <span class="eyr">Seat 4 of 4 · what you live on after</span>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0;">The tax and wealth planner</h2>
+        <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:14px 0 0;max-width:64ch;">This is the advisor who turns any path into what you would actually live on, after tax. The seat matters because a big sale price and a good retirement are not the same number.</p>
+        <p class="stat">{{ s4Status }}</p>
+        <p style="font-size:15.5px;line-height:1.6;color:#6B6862;margin:12px 0 0;max-width:64ch;">Check CPABC; if they would also manage investments, the CSA National Registration Search and CIRO AdvisorReport; the TEP credential via STEP. This seat is hired last, after the lawyer’s memo and both brokers’ reports, so market opinion becomes an after-tax decision.</p>
+        <div style="margin-top:20px;border:1px solid #0A0A0A;background:#E6E3DC;padding:16px 20px;max-width:64ch;">
+          <span class="eyr">First call</span>
+          <p style="font-size:16px;font-weight:700;margin:8px 0 0;">Steve Ivacko <span class="cfirm">MNP Family Office Services, Vancouver</span></p>
+          <p style="font-size:13.5px;line-height:1.55;color:#0A0A0A;margin:6px 0 0;">Best integrated fit for tax, estate, continuity, and retirement-income framing.</p>
+        </div>
+        <button onClick="{{ onS4Short }}" class="tgl" style="margin-top:16px;" style-hover="color:#0A0A0A;">{{ s4ShortLabel }}</button>
+        <sc-if value="{{ s4Short }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;max-width:72ch;">
+            <div class="cand"><span class="crank">1 · 90</span><p class="cname">Steve Ivacko<span class="cfirm">MNP Family Office Services</span></p><p class="cwhy">CPA, CMA, TEP, FEA; tax, estate, continuity, and governance for business-owner families; past president, Estate Planning Council of Vancouver.</p><p class="cflag">Keep the engagement scoped to after-tax option comparison, not a family-office upsell.</p></div>
+            <div class="cand"><span class="crank">2 · 87</span><p class="cname">Kam Nat<span class="cfirm">BDO Canada</span></p><p class="cwhy">Tax partner for private companies and HNW families; reorganizations, estates, trusts, divestitures; real estate industry list; STEP member.</p><p class="cflag">Tax-technical more than retirement-income design; may need pairing.</p></div>
+            <div class="cand"><span class="crank">3 · 84</span><p class="cname">Lynne Zulian<span class="cfirm">Doane Grant Thornton</span></p><p class="cwhy">HNW tax, succession, and estate planning with real estate industry experience and transaction awareness.</p><p class="cflag">Less explicit on drawdown design.</p></div>
+            <div class="cand"><span class="crank">4 · 82</span><p class="cname">Kerry Smith<span class="cfirm">MNP Family Office Services</span></p><p class="cwhy">National family-office lead; cash flow, retirement, strategic tax and estate planning.</p><p class="cflag">Public profile leans to incorporated professionals.</p></div>
+            <div class="cand"><span class="crank">5 · 80</span><p class="cname">Yogesh Bhathella<span class="cfirm">Doane Grant Thornton</span></p><p class="cwhy">Tax, estate, and succession for family-held businesses; wealth preservation and reorganizations.</p><p class="cflag">Confirm who leads a Metro Vancouver file day to day.</p></div>
+            <div class="cand"><span class="crank">6 · 76</span><p class="cname">Ethan Astaneh<span class="cfirm">Nicola Wealth</span></p><p class="cwhy">Retirement income planning and life-after-sale portfolio modeling for retirees and business owners.</p><p class="cflag">Strongest pull toward “sell and invest it with us” on the list; not a substitute for a CPA-led tax memo.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:72ch;">
+          <span class="ey">The interview questions · ask as written, score each answer 1–5</span>
+          <button onClick="{{ onS4Grid }}" class="tgl" style-hover="color:#0A0A0A;">{{ s4GridLabel }}</button>
+        </div>
+        <sc-if value="{{ s4Grid }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div class="qb"><p class="qq">1. Walk us through the after-tax picture of a sale, capital gains, CCA recapture, transaction costs, before we fall in love with a headline price.</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Distinguishes gross from after-everything; names recapture as a specific bite.</p><p class="qw"><strong>Weak</strong> · Talks only about the sale price.</p></div>
+            <div class="qb"><p class="qq">2. If we sell, how do we replace this income, and what is the reinvestment risk?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Models the cheque-versus-portfolio tradeoff; addresses inflation and longevity.</p><p class="qw"><strong>Weak</strong> · Assumes proceeds redeploy at the same yield.</p></div>
+            <div class="qb"><p class="qq">3. How do you handle it when one spouse prioritizes liquidity and the other prioritizes predictability?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Treats it as a real planning input, not a footnote.</p><p class="qw"><strong>Weak</strong> · Ignores the tension.</p></div>
+            <div class="qb"><p class="qq">4. Is this building meant to be spent or passed on, and how does that change the structure?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Connects the estate question to the tax and sale structure.</p><p class="qw"><strong>Weak</strong> · Doesn’t ask.</p></div>
+            <div class="qb"><p class="qq">5. How are you paid, and where could that steer your advice?</p><p class="qs"><strong style="color:#D64A1F;">Strong</strong> · Distinguishes planning fee from AUM; offers a project-fee planning engagement first.</p><p class="qw"><strong>Weak</strong> · AUM relationship baked in from the start.</p></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:28px;">
+          <span class="ey">Your scorecards · add each person you interview</span>
+          <sc-for list="{{ s4F }}" as="f" hint-placeholder-count="0">
+            <div style="border:1px solid #0A0A0A;background:#fff;padding:20px;margin-top:16px;max-width:72ch;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                <span style="font-size:17px;font-weight:700;">{{ f.name }}</span>
+                <div style="display:flex;gap:14px;align-items:baseline;">
+                  <span style="{{ f.totalStyle }}">{{ f.total }}</span>
+                  <button onClick="{{ f.onRemove }}" style="background:none;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">remove</button>
+                </div>
+              </div>
+              <sc-for list="{{ f.rows }}" as="q" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;border-top:1px solid #E6E3DC;padding-top:12px;">
+                  <span style="font-size:13.5px;color:#0A0A0A;flex:1 1 220px;">{{ q.label }}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button onClick="{{ q.c1 }}" style="{{ q.s1 }}">1</button>
+                    <button onClick="{{ q.c2 }}" style="{{ q.s2 }}">2</button>
+                    <button onClick="{{ q.c3 }}" style="{{ q.s3 }}">3</button>
+                    <button onClick="{{ q.c4 }}" style="{{ q.s4 }}">4</button>
+                    <button onClick="{{ q.c5 }}" style="{{ q.s5 }}">5</button>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #E6E3DC;padding-top:14px;">
+                <sc-for list="{{ f.checks }}" as="c" hint-placeholder-count="4">
+                  <button onClick="{{ c.onToggle }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+              <div style="margin-top:14px;">
+                <button onClick="{{ f.onDq }}" style="{{ f.dqStyle }}">{{ f.dqLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;max-width:72ch;">
+            <input value="{{ s4Draft }}" onChange="{{ onS4Draft }}" placeholder="Finalist name" style="flex:1;min-width:200px;border:1px solid #0A0A0A;background:#fff;padding:11px 14px;font-size:14px;">
+            <button onClick="{{ onS4Add }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:11px 18px;font-size:14px;">Add finalist</button>
+          </div>
+        </div>
+        <div class="foot">
+          <button onClick="{{ goS3 }}" class="fprev">The lawyer</button>
+          <button onClick="{{ goDecide }}" class="fnext">Next · decide</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ DECIDE ============ -->
+    <sc-if value="{{ flags.decide }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Decide">
+        <span class="eyr">Decide · run once, across the whole panel</span>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0;">The independence gate</h2>
+        <p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:16px 0 0;max-width:70ch;">This is the last check before you hire anyone. It matters because four advisors who cannot disagree will give you one opinion four times, at four prices. Confirm every line before you finalize.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:72ch;">
+          <sc-for list="{{ gateItems }}" as="g" hint-placeholder-count="5">
+            <button onClick="{{ g.onToggle }}" style="{{ g.style }}"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;flex-shrink:0;">{{ g.mark }}</span><span style="font-size:14.5px;line-height:1.5;text-align:left;">{{ g.label }}</span></button>
+          </sc-for>
+        </div>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1.45;color:{{ gateColor }};margin:20px 0 0;max-width:70ch;">{{ gateVerdict }}</p>
+
+        <section style="margin-top:48px;border-top:1px solid #0A0A0A;padding-top:28px;max-width:72ch;">
+          <span class="ey">The record</span>
+          <p style="font-size:14px;line-height:1.55;color:#6B6862;margin:12px 0 0;">Everything you scored: finalists, answers, checks, and the gate. It matters because this file is what you compare notes over, and what sets the agenda if we talk. Saved in this browser, out as one plain-text file.</p>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;">
+            <button onClick="{{ onExport }}" style="background:#0A0A0A;color:#F2F0EB;border:none;padding:13px 22px;font-size:14.5px;font-weight:500;" style-hover="background:#1A1A1A;">Download the panel record</button>
+            <button onClick="{{ onReset }}" style="background:none;border:1px solid #C8C4BB;color:#4A4A4A;padding:13px 22px;font-size:14px;">Reset all scoring</button>
+          </div>
+        </section>
+        <div class="foot">
+          <button onClick="{{ goS4 }}" class="fprev">The planner</button>
+          <span></span>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="border-top:1px solid #0A0A0A;">
+    <div style="max-width:1080px;margin:0 auto;padding:24px clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="border-left:3px solid #D64A1F;padding:4px 0 4px 16px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6862;">Private working paper · prepared for Adam and Trudy Mahler · Dark Horse Works</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <a href="The Decision Brief.dc.html" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">The decision brief</a>
+        <a href="Replace Before Release.dc.html" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#6B6862;text-decoration:underline;text-underline-offset:3px;">Back to the site</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  KEY = 'dhw.mahler.panelkit.v1';
+  SURF = ['over', 's1', 's2', 's3', 's4', 'decide'];
+  Q = {
+    s1: ['Q1 · Discovery and leverage', 'Q2 · Tri-Cities landlord-side files', 'Q3 · User sets and the split', 'Q4 · First 21 days', 'Q5 · Fees and conflicts'],
+    s2: ['Q1 · Buyer pools', 'Q2 · Leased-fee vs vacant test', 'Q3 · Two-parcel effects', 'Q4 · Lease-status comparables', 'Q5 · What would disconfirm'],
+    s3: ['Q1 · Decision tree', 'Q2 · First-pass clause hunt', 'Q3 · Waiver protection', 'Q4 · Broker coordination', 'Q5 · Recent comparable files'],
+    s4: ['Q1 · After-tax picture', 'Q2 · Income replacement', 'Q3 · Two-spouse tension', 'Q4 · Spend or pass on', 'Q5 · Compensation bias']
+  };
+  C = {
+    s1: ['BCFSA · individual', 'BCFSA · brokerage', 'Landlord-side, not tenant-rep', 'Tri-Cities small-to-mid-bay record', 'Who runs the file confirmed'],
+    s2: ['BCFSA · individual', 'BCFSA · brokerage', 'Mandate scope clarified', 'Coquitlam investor + owner-user comps', 'Principal stays engaged'],
+    s3: ['LSBC status and standing', 'Conflict check before lease shared', 'Directly comparable industrial files'],
+    s4: ['CPABC', 'CSA / CIRO if managing money', 'Non-MNP voice in the round', 'Planning fee separated from AUM']
+  };
+  SHORTN = { s1: 5, s2: 6, s3: 6, s4: 6 };
+  GATE = [
+    'Leasing seat and sales seat are at different firms, at least until both have reported, or you have consciously decided to use one firm and can say why.',
+    'No advisor also acts for the tenant or the tenant\u2019s likely buyers.',
+    'No advisor\u2019s compensation quietly favors one outcome: sale over lease, or an AUM relationship over a clean recommendation.',
+    'The lawyer is engaged first, and the wealth/tax seat comes last, after the lawyer’s memo and both brokers’ reports.',
+    'Each advisor submits a one-page pre-read before the first joint session: what they\u2019d test, what data is missing, what not to say yet, what would change their mind.'
+  ];
+
+  state = this.load();
+
+  defaults() {
+    return {
+      v: 1, surface: 'over',
+      ui: { shortS1: false, shortS2: false, shortS3: false, shortS4: false, gridS1: true, gridS2: true, gridS3: true, gridS4: true },
+      finalists: [], gate: [false, false, false, false, false],
+      drafts: { s1: '', s2: '', s3: '', s4: '' }
+    };
+  }
+  load() {
+    const d = this.defaults();
+    try {
+      const s = JSON.parse(localStorage.getItem(this.KEY));
+      if (s && s.v === d.v) return Object.assign({}, d, s, { ui: Object.assign({}, d.ui, s.ui || {}), drafts: { s1: '', s2: '', s3: '', s4: '' } });
+    } catch (e) {}
+    return d;
+  }
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); } catch (e) {} }
+  update(u) { this.setState(u, () => this.save()); }
+
+  componentDidMount() {
+    const h = (window.location.hash || '').replace('#', '');
+    if (h && this.SURF.indexOf(h) >= 0) this.update(() => ({ surface: h }));
+    this._onKey = (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      const t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (ev.key >= '1' && ev.key <= '6') { this.go(this.SURF[parseInt(ev.key, 10) - 1]); ev.preventDefault(); }
+    };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  go(surface) { this.update(() => ({ surface })); window.scrollTo(0, 0); }
+  toggleUi(k) { this.update((s) => ({ ui: Object.assign({}, s.ui, { [k]: !s.ui[k] }) })); }
+
+  addFinalist(seat) {
+    const name = (this.state.drafts[seat] || '').trim();
+    if (!name) return;
+    const f = { id: 'f' + Date.now(), seat, name, scores: [0, 0, 0, 0, 0], checks: this.C[seat].map(() => false), dq: false };
+    this.update((s) => ({ finalists: s.finalists.concat([f]), drafts: Object.assign({}, s.drafts, { [seat]: '' }) }));
+  }
+  removeFinalist(id) { this.update((s) => ({ finalists: s.finalists.filter((f) => f.id !== id) })); }
+  mut(id, fn) { this.update((s) => ({ finalists: s.finalists.map((f) => f.id === id ? fn(Object.assign({}, f, { scores: f.scores.slice(), checks: f.checks.slice() })) : f) })); }
+  setScore(id, qi, val) { this.mut(id, (f) => { f.scores[qi] = f.scores[qi] === val ? 0 : val; return f; }); }
+  toggleCheck(id, ci) { this.mut(id, (f) => { f.checks[ci] = !f.checks[ci]; return f; }); }
+  toggleDq(id) { this.mut(id, (f) => { f.dq = !f.dq; return f; }); }
+
+  exportRecord() {
+    const s = this.state;
+    const seatNames = { s1: 'Seat 1 · Landlord-rep leasing broker', s2: 'Seat 2 · Investment-sales broker', s3: 'Seat 3 · BC commercial real estate lawyer', s4: 'Seat 4 · Wealth and tax advisor' };
+    const lines = ['The panel record', 'Prepared for Adam and Trudy Mahler', 'Compiled ' + new Date().toISOString().slice(0, 10), ''];
+    ['s1', 's2', 's3', 's4'].forEach((seat) => {
+      lines.push(seatNames[seat]);
+      const fs = s.finalists.filter((f) => f.seat === seat);
+      if (!fs.length) { lines.push('  No finalists scored.'); lines.push(''); return; }
+      fs.forEach((f) => {
+        const total = f.scores.reduce((a, b) => a + b, 0);
+        lines.push('  ' + f.name + (f.dq ? ' \u00b7 DISQUALIFYING ANSWER NOTED' : ' \u00b7 ' + total + ' / 25'));
+        this.Q[seat].forEach((q, i) => lines.push('    ' + q + ': ' + (f.scores[i] || '\u2013')));
+        const done = this.C[seat].filter((c, i) => f.checks[i]);
+        const missing = this.C[seat].filter((c, i) => !f.checks[i]);
+        lines.push('    Verified: ' + (done.length ? done.join(' \u00b7 ') : 'none'));
+        if (missing.length) lines.push('    Not verified: ' + missing.join(' \u00b7 '));
+      });
+      lines.push('');
+    });
+    lines.push('Independence gate: ' + s.gate.filter(Boolean).length + ' of 5 confirmed');
+    this.GATE.forEach((g, i) => lines.push('  [' + (s.gate[i] ? 'x' : ' ') + '] ' + g));
+    if (!s.gate.every(Boolean)) lines.push('', 'If any box is unchecked, you do not yet have a panel. You have four vendors.');
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'panel-record.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+  reset() {
+    if (typeof confirm === 'function' && !confirm('Reset all finalists, scores, and the gate?')) return;
+    try { localStorage.removeItem(this.KEY); } catch (e) {}
+    this.setState(this.defaults(), () => this.save());
+  }
+
+  finalistView(f) {
+    const total = f.scores.reduce((a, b) => a + b, 0);
+    const btn = (qi, val) => {
+      const on = f.scores[qi] === val;
+      return {
+        style: { width: '30px', height: '30px', padding: 0, fontSize: '13px', fontFamily: "'JetBrains Mono',monospace", background: on ? '#0A0A0A' : 'none', color: on ? '#F2F0EB' : '#6B6862', border: '1px solid ' + (on ? '#0A0A0A' : '#C8C4BB') },
+        onClick: () => this.setScore(f.id, qi, val)
+      };
+    };
+    const rows = this.Q[f.seat].map((label, qi) => {
+      const b = [1, 2, 3, 4, 5].map((v) => btn(qi, v));
+      return { label, s1: b[0].style, c1: b[0].onClick, s2: b[1].style, c2: b[1].onClick, s3: b[2].style, c3: b[2].onClick, s4: b[3].style, c4: b[3].onClick, s5: b[4].style, c5: b[4].onClick };
+    });
+    const checks = this.C[f.seat].map((label, ci) => {
+      const on = !!f.checks[ci];
+      return { label: (on ? '\u2713 ' : '\u25a1 ') + label, onToggle: () => this.toggleCheck(f.id, ci),
+        style: { background: on ? '#0A0A0A' : 'none', color: on ? '#F2F0EB' : '#4A4A4A', border: '1px solid ' + (on ? '#0A0A0A' : '#C8C4BB'), padding: '7px 12px', fontSize: '12px', fontFamily: "'JetBrains Mono',monospace", letterSpacing: '0.02em' } };
+    });
+    return {
+      name: f.name, rows, checks,
+      total: f.dq ? 'Disqualified' : total + ' / 25',
+      totalStyle: { fontFamily: "'JetBrains Mono',monospace", fontSize: '15px', color: f.dq ? '#D64A1F' : '#0A0A0A' },
+      onRemove: () => this.removeFinalist(f.id),
+      onDq: () => this.toggleDq(f.id),
+      dqLabel: f.dq ? 'Disqualifying answer noted \u00b7 undo' : 'Mark a disqualifying answer',
+      dqStyle: { background: f.dq ? '#D64A1F' : 'none', color: f.dq ? '#fff' : '#6B6862', border: '1px solid ' + (f.dq ? '#D64A1F' : '#C8C4BB'), padding: '8px 14px', fontSize: '12.5px', fontFamily: "'JetBrains Mono',monospace" }
+    };
+  }
+
+  seatStatus(seat) {
+    const fs = this.state.finalists.filter((f) => f.seat === seat);
+    if (!fs.length) return 'No finalists yet · add each person you interview below';
+    const done = fs.filter((f) => f.dq || f.scores.every((v) => v > 0)).length;
+    return fs.length + (fs.length === 1 ? ' finalist' : ' finalists') + ' · ' + done + ' fully scored';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const MONO = "'JetBrains Mono',monospace";
+    const flags = { over: s.surface === 'over', s1: s.surface === 's1', s2: s.surface === 's2', s3: s.surface === 's3', s4: s.surface === 's4', decide: s.surface === 'decide' };
+    const labels = { over: 'Overview', s1: 'Renting', s2: 'Selling', s3: 'Lawyer', s4: 'Planner', decide: 'Decide' };
+    const navItems = this.SURF.map((key, i) => {
+      const active = s.surface === key;
+      return {
+        key, label: labels[key], num: String(i + 1).padStart(2, '0'),
+        onClick: () => this.go(key),
+        style: { background: 'none', border: 'none', padding: '8px 8px', display: 'flex', alignItems: 'center', gap: '6px', color: active ? '#0A0A0A' : '#6B6862', borderBottom: active ? '2px solid #D64A1F' : '2px solid transparent', transition: 'color 150ms ease' },
+        hoverStyle: { color: '#0A0A0A' },
+        numStyle: { fontFamily: MONO, fontSize: '10px', color: active ? '#D64A1F' : '#C8C4BB' }
+      };
+    });
+    const idx = this.SURF.indexOf(s.surface);
+    const progressPct = idx < 0 ? '0%' : Math.round(((idx + 1) / this.SURF.length) * 100) + '%';
+
+    const bySeat = (seat) => s.finalists.filter((f) => f.seat === seat).map((f) => this.finalistView(f));
+    const gateItems = this.GATE.map((label, i) => {
+      const on = !!s.gate[i];
+      return { label, mark: on ? '\u2713' : '\u25a1',
+        onToggle: () => this.update((st) => { const g = st.gate.slice(); g[i] = !g[i]; return { gate: g }; }),
+        style: { display: 'flex', gap: '14px', alignItems: 'baseline', textAlign: 'left', background: on ? '#E6E3DC' : 'none', color: '#0A0A0A', border: '1px solid ' + (on ? '#0A0A0A' : '#C8C4BB'), padding: '12px 16px', width: '100%' } };
+    });
+    const gateDone = s.gate.every(Boolean);
+    const draftSetter = (seat) => (e) => this.setState({ drafts: Object.assign({}, this.state.drafts, { [seat]: e.target.value }) });
+    const out = {
+      flags, navItems, progressPct,
+      goOver: () => this.go('over'), goS1: () => this.go('s1'), goS2: () => this.go('s2'),
+      goS3: () => this.go('s3'), goS4: () => this.go('s4'), goDecide: () => this.go('decide'),
+      s1F: bySeat('s1'), s2F: bySeat('s2'), s3F: bySeat('s3'), s4F: bySeat('s4'),
+      s1Draft: s.drafts.s1, s2Draft: s.drafts.s2, s3Draft: s.drafts.s3, s4Draft: s.drafts.s4,
+      onS1Draft: draftSetter('s1'), onS2Draft: draftSetter('s2'), onS3Draft: draftSetter('s3'), onS4Draft: draftSetter('s4'),
+      onS1Add: () => this.addFinalist('s1'), onS2Add: () => this.addFinalist('s2'), onS3Add: () => this.addFinalist('s3'), onS4Add: () => this.addFinalist('s4'),
+      gateItems,
+      gateVerdict: gateDone ? 'The panel can disagree. Hire it.' : 'If any box is unchecked, you do not yet have a panel. You have four vendors.',
+      gateColor: gateDone ? '#0A0A0A' : '#D64A1F',
+      onExport: () => this.exportRecord(),
+      onReset: () => this.reset()
+    };
+    ['s1', 's2', 's3', 's4'].forEach((seat, i) => {
+      const n = i + 1;
+      const shortKey = 'shortS' + n, gridKey = 'gridS' + n;
+      out[seat + 'Status'] = this.seatStatus(seat);
+      out['s' + n + 'Short'] = !!s.ui[shortKey];
+      out['s' + n + 'ShortLabel'] = s.ui[shortKey] ? 'Hide the shortlist' : 'Show the full shortlist · ' + this.SHORTN[seat] + ' names';
+      out['onS' + n + 'Short'] = () => this.toggleUi(shortKey);
+      out['s' + n + 'Grid'] = !!s.ui[gridKey];
+      out['s' + n + 'GridLabel'] = s.ui[gridKey] ? 'Hide the questions' : 'Show the questions · 5';
+      out['onS' + n + 'Grid'] = () => this.toggleUi(gridKey);
+    });
+    return out;
+  }
+}
+</script>
+</body>
+</html>
